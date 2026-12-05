@@ -607,6 +607,55 @@ h2{
   .mp-figure{position:sticky;top:96px}
 }
 
+/* ── 지난 명화 모아보기 ─────────────────── */
+.mp-arc{margin-top:clamp(48px,6.4vw,84px);padding-top:clamp(30px,4vw,46px);border-top:1px solid var(--line-gold)}
+.mp-arc-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 30px;margin-bottom:clamp(22px,3vw,32px)}
+.mp-arc-eyebrow{font-size:9.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-d)}
+.mp-arc-title{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-size:clamp(20px,2.4vw,26px);font-weight:600;color:var(--navy);margin-top:8px;letter-spacing:.01em}
+.mp-arc-total{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--gold-d)}
+.mp-arc-lede{max-width:48ch;font-size:12.5px;line-height:1.9;color:var(--muted-l)}
+.mp-arc-grid{display:grid;gap:clamp(14px,1.8vw,22px);grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:620px){.mp-arc-grid{grid-template-columns:repeat(auto-fill,minmax(198px,1fr))}}
+.mp-arc-card{display:block;width:100%;padding:0;text-align:left;border-radius:2px;-webkit-tap-highlight-color:transparent}
+.mp-arc-thumb{position:relative;display:block;padding:7px;background:#FDFBF7;border:1px solid rgba(197,160,89,.4);border-radius:2px;box-shadow:0 20px 34px -26px rgba(27,38,59,.7);transition:border-color .35s,box-shadow .35s,transform .45s cubic-bezier(.2,.7,.3,1)}
+.mp-arc-thumb img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:1px;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.mp-arc-card:hover .mp-arc-thumb,.mp-arc-card:focus-visible .mp-arc-thumb{border-color:var(--gold);box-shadow:0 26px 40px -26px rgba(27,38,59,.8);transform:translateY(-3px)}
+.mp-arc-card:hover .mp-arc-thumb img{transform:scale(1.035)}
+.mp-arc-no{position:absolute;left:14px;top:14px;font-size:8.5px;font-weight:600;letter-spacing:.24em;color:#F4E7CC;background:rgba(17,26,43,.6);border:1px solid rgba(227,203,150,.4);border-radius:999px;padding:4px 9px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.mp-arc-meta{display:block;margin-top:12px}
+.mp-arc-date{display:block;font-size:9px;font-weight:700;letter-spacing:.22em;color:var(--gold-d)}
+.mp-arc-artist{display:block;font-size:10.5px;letter-spacing:.05em;color:var(--muted-l);margin-top:6px}
+.mp-arc-name{display:block;font-family:var(--serif);font-size:15px;font-weight:600;color:var(--navy);line-height:1.5;margin-top:3px}
+.mp-arc-more{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--gold-d);text-transform:uppercase;opacity:.72;transition:opacity .3s,gap .3s}
+.mp-arc-more::after{content:"→"}
+.mp-arc-card:hover .mp-arc-more,.mp-arc-card:focus-visible .mp-arc-more{opacity:1;gap:10px}
+
+/* ── 지난 명화 상세 보기 ────────────────── */
+.arc-lb{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));background:rgba(9,14,22,.9);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .32s,visibility .32s}
+.arc-lb.open{opacity:1;visibility:visible}
+.arc-panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr);width:min(1040px,100%);max-height:calc(100svh - 28px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#FDFBF7;border:1px solid rgba(197,160,89,.5);border-radius:3px;box-shadow:0 50px 90px -40px #000;transform:translateY(10px);transition:transform .38s cubic-bezier(.2,.7,.3,1)}
+.arc-lb.open .arc-panel{transform:none}
+.arc-close{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#F1E8D6;background:rgba(17,26,43,.55);border:1px solid rgba(239,231,214,.32);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.arc-close:hover{background:rgba(197,160,89,.65);color:#1B263B}
+.arc-figure{margin:0;padding:clamp(14px,2.6vw,26px);background:linear-gradient(180deg,#F6EEE1,#FDFBF7);border-bottom:1px solid var(--line-gold)}
+.arc-figure img{display:block;width:100%;height:auto;max-height:min(58svh,600px);object-fit:contain;margin:0 auto;background:#fff;border:1px solid rgba(197,160,89,.32);box-shadow:0 30px 54px -34px rgba(27,38,59,.75)}
+.arc-cap{margin-top:11px;font-size:11px;line-height:1.8;letter-spacing:.03em;color:var(--muted-l);text-align:center}
+.arc-cap b{color:var(--gold-d);font-weight:600}
+.arc-body{padding:clamp(20px,3.2vw,38px);min-width:0}
+.arc-label{font-size:9.5px;font-weight:700;letter-spacing:.26em;color:var(--gold);text-transform:uppercase}
+.arc-body h3{font-family:var(--serif);font-size:clamp(23px,3vw,31px);font-weight:600;color:var(--navy);margin-top:10px;line-height:1.44;letter-spacing:.01em}
+.arc-en{font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-l);margin-top:8px}
+.arc-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+.arc-nav button{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--gold-d);padding:9px 14px;border:1px solid var(--line-gold);border-radius:999px;transition:background .3s,color .3s}
+.arc-nav button:hover{background:var(--gold);color:#1B263B}
+.arc-nav button[disabled]{opacity:.3;pointer-events:none}
+.arc-count{font-size:10.5px;letter-spacing:.24em;color:var(--muted-l)}
+@media(min-width:900px){
+  .arc-panel{grid-template-columns:minmax(0,430px) minmax(0,1fr);max-height:calc(100svh - 56px)}
+  .arc-figure{position:sticky;top:0;align-self:start;border-bottom:0;border-right:1px solid var(--line-gold);min-height:100%}
+  .arc-figure img{max-height:calc(100svh - 190px)}
+}
+
 @media(min-width:1024px) and (max-width:1200px){.nav{gap:20px}.nav a{letter-spacing:.14em}}
 
 /* ── 푸터 ───────────────────────────────── */
@@ -1125,6 +1174,21 @@ h2{
 
         <p class="mp-note">〈진주 귀걸이를 한 소녀〉는 1665년경 작품으로 저작권이 만료되어 누구나 자유롭게 감상할 수 있는 그림입니다. 오늘 하루도 이 조용한 눈빛 앞에서 잠시 쉬어 가시길 바랍니다. — 제시 언니</p>
       </div>
+    </div>
+
+    <!-- ── 지난 명화 모아보기 ───────────────────────────────────────
+         새 명화가 올라오면, 직전 '오늘의 명화' 정보를 아래 스크립트의
+         MP_PAST 배열 맨 앞에 그대로 추가하면 이 목록의 첫 카드가 됩니다.
+         (이미지는 art/masterpiece-YYYYMMDD-*.jpg 와 -800.jpg 를 함께 올립니다.) -->
+    <div class="mp-arc" id="past-masterpieces">
+      <div class="mp-arc-head reveal">
+        <div>
+          <p class="mp-arc-eyebrow">Past Masterpieces</p>
+          <h3 class="mp-arc-title">지난 명화 모아보기 <span class="mp-arc-total" id="mpPastTotal"></span></h3>
+        </div>
+        <p class="mp-arc-lede">지나간 날의 명화도 이 자리에 그대로 걸어 둡니다. 카드를 누르면 그날의 그림과 이야기를 다시 읽을 수 있습니다.</p>
+      </div>
+      <div class="mp-arc-grid" id="mpPastGrid"></div>
     </div>
   </div>
 </section>
@@ -1742,6 +1806,31 @@ h2{
   </div>
 </div>
 
+<!-- ── 지난 명화 상세 보기 ── -->
+<div class="arc-lb" id="arcLb" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="arcTitle" tabindex="-1">
+  <div class="arc-panel" role="document">
+    <button class="arc-close" type="button" id="arcClose" aria-label="닫기">✕</button>
+    <figure class="arc-figure">
+      <img id="arcImg" src="" alt="" decoding="async">
+      <figcaption class="arc-cap" id="arcCap"></figcaption>
+    </figure>
+    <div class="arc-body">
+      <p class="arc-label" id="arcLabel"></p>
+      <h3 id="arcTitle"></h3>
+      <p class="arc-en" id="arcEn"></p>
+      <dl class="mp-facts" id="arcFacts"></dl>
+      <div class="mp-story" id="arcStory"></div>
+      <div class="mp-points" id="arcPoints"></div>
+      <p class="mp-note" id="arcNote"></p>
+      <div class="arc-nav" id="arcNav">
+        <button type="button" id="arcPrev">‹ 이전 그림</button>
+        <span class="arc-count" id="arcCount"></span>
+        <button type="button" id="arcNext">다음 그림 ›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── 문의 모달 ── -->
 <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet" role="document">
@@ -2183,6 +2272,189 @@ h2{
   });
 
   onScroll();
+})();
+</script>
+
+<script>
+/* ── 지난 명화 모아보기 ──────────────────────────────────────────
+   새 명화가 '오늘의 명화'로 오르면, 직전 그림의 정보를 아래 MP_PAST 배열의
+   맨 앞에 그대로 추가하세요. 목록·상세 보기가 이 배열 하나로 그려집니다.
+   · img  : art/masterpiece-YYYYMMDD-작품명.jpg  (상세 보기용)
+   · thumb: art/masterpiece-YYYYMMDD-작품명-800.jpg (목록 썸네일용)
+   · points 항목은 { b: 소제목, t: 설명 } 형태입니다. */
+(function(){
+  "use strict";
+  var MP_PAST = [
+    {
+      no: "No. 01",
+      date: "2026. 12. 04.",
+      artist: "빈센트 반 고흐",
+      artistEn: "Vincent van Gogh",
+      title: "밤의 카페 테라스",
+      titleEn: "Café Terrace at Night",
+      year: "1888년",
+      museum: "크뢸러 뮐러 미술관 (네덜란드 오테를로)",
+      img: "art/masterpiece-20261204-cafe-terrace.jpg",
+      thumb: "art/masterpiece-20261204-cafe-terrace-800.jpg",
+      w: 1400, h: 1756,
+      alt: "별이 뜬 남색 밤하늘 아래, 노란 가스등 불빛에 환하게 밝혀진 카페 테라스와 손님들, 푸른 돌바닥이 펼쳐진 아를의 밤 풍경을 그린 유화",
+      story: [
+        { h: "어디서 그렸나요", p: "프랑스 남부의 작은 도시 아를, 광장 모퉁이의 카페 앞에서 고흐가 밤에 직접 이젤을 세워 두고 그린 그림입니다. 지금도 네덜란드 크뢸러 뮐러 미술관에 걸려 있고, 그림 속 그 카페는 아를의 같은 자리에 그대로 남아 손님을 맞고 있습니다." },
+        { h: "화가의 이야기", p: "보통 밤을 그리면 까만색을 많이 씁니다. 그런데 고흐는 동생 테오에게 보낸 편지에 “밤이 낮보다 훨씬 다채로운 색을 가지고 있다”고 적었습니다. 그래서 이 그림에는 검은색 물감을 단 한 방울도 쓰지 않았습니다." }
+      ],
+      points: [
+        { b: "검정 없는 밤", t: "어두운 골목과 지붕을 자세히 들여다보면, 까만색 대신 진한 남색과 보라색, 어두운 초록색이 겹겹이 쌓여 깊이를 만들고 있습니다." },
+        { b: "따뜻한 노란 불빛", t: "카페 천막 아래 가스등 불빛이 노랗게 쏟아지면서 울퉁불퉁한 돌바닥까지 환하게 비춥니다. 차가운 밤공기 속에서도 저 자리에 앉아 차 한 잔 마시고 싶은 온기가 느껴집니다." },
+        { b: "진짜 그날의 별자리", t: "하늘의 큰 별들은 아무렇게나 찍은 점이 아닙니다. 1888년 9월 중순 그날 밤 아를 하늘에 실제로 떠 있던 별자리를 보고 그대로 옮겨 놓았습니다." }
+      ],
+      note: "〈밤의 카페 테라스〉는 1888년 작품으로 저작권이 만료되어 누구나 자유롭게 감상할 수 있는 그림입니다. — 제시 언니"
+    }
+  ];
+
+  var grid = document.getElementById("mpPastGrid");
+  if(!grid) return;
+  var lb = document.getElementById("arcLb"), panel = lb.querySelector(".arc-panel");
+  var imgEl = document.getElementById("arcImg"), capEl = document.getElementById("arcCap"),
+      labelEl = document.getElementById("arcLabel"), titleEl = document.getElementById("arcTitle"),
+      enEl = document.getElementById("arcEn"), factsEl = document.getElementById("arcFacts"),
+      storyEl = document.getElementById("arcStory"), pointsEl = document.getElementById("arcPoints"),
+      noteEl = document.getElementById("arcNote"), countEl = document.getElementById("arcCount"),
+      navEl = document.getElementById("arcNav"), prevBtn = document.getElementById("arcPrev"),
+      nextBtn = document.getElementById("arcNext");
+  var idx = 0, lastFocus = null;
+
+  function el(tag, cls, txt){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(txt != null) e.textContent = txt;
+    return e;
+  }
+
+  /* 목록 그리기 */
+  MP_PAST.forEach(function(it, i){
+    var card = el("button", "mp-arc-card");
+    card.type = "button";
+    card.setAttribute("aria-label", it.no + " " + it.date + " " + it.artist + " 〈" + it.title + "〉 다시 보기");
+
+    var th = el("span", "mp-arc-thumb");
+    var im = el("img");
+    im.src = it.thumb || it.img;
+    im.alt = it.alt || "";
+    im.loading = "lazy";
+    im.decoding = "async";
+    if(it.w) im.width = it.w;
+    if(it.h) im.height = it.h;
+    th.appendChild(im);
+    th.appendChild(el("span", "mp-arc-no", it.no));
+
+    var meta = el("span", "mp-arc-meta");
+    meta.appendChild(el("span", "mp-arc-date", it.date));
+    meta.appendChild(el("span", "mp-arc-artist", it.artist));
+    meta.appendChild(el("span", "mp-arc-name", it.title));
+    meta.appendChild(el("span", "mp-arc-more", "다시 읽기"));
+
+    card.appendChild(th);
+    card.appendChild(meta);
+    card.addEventListener("click", function(){ open(i); });
+    grid.appendChild(card);
+  });
+  var totalEl = document.getElementById("mpPastTotal");
+  if(totalEl) totalEl.textContent = MP_PAST.length + "점";
+  if(navEl) navEl.style.display = MP_PAST.length > 1 ? "flex" : "none";
+
+  /* 상세 보기 */
+  function paint(){
+    var it = MP_PAST[idx];
+    if(!it) return;
+    imgEl.src = it.img;
+    imgEl.alt = it.alt || "";
+
+    capEl.textContent = "";
+    capEl.appendChild(el("b", null, it.artist));
+    capEl.appendChild(document.createTextNode(" 〈" + it.title + "〉, " + it.year + " · " + it.museum));
+
+    labelEl.textContent = it.no + " · " + it.date;
+    titleEl.textContent = it.title;
+    enEl.textContent = it.titleEn || "";
+
+    factsEl.textContent = "";
+    [["화가", it.artist + " (" + it.artistEn + ")"], ["연도", it.year], ["소장", it.museum]].forEach(function(row){
+      var d = el("div");
+      d.appendChild(el("dt", null, row[0]));
+      d.appendChild(el("dd", null, row[1]));
+      factsEl.appendChild(d);
+    });
+
+    storyEl.textContent = "";
+    (it.story || []).forEach(function(s){
+      storyEl.appendChild(el("h4", null, s.h));
+      storyEl.appendChild(el("p", null, s.p));
+    });
+    storyEl.style.display = (it.story && it.story.length) ? "" : "none";
+
+    pointsEl.textContent = "";
+    if(it.points && it.points.length){
+      pointsEl.style.display = "";
+      pointsEl.appendChild(el("p", "mp-points-h", "감상 포인트"));
+      var ol = el("ol");
+      it.points.forEach(function(pt){
+        var li = el("li");
+        li.appendChild(el("b", null, pt.b));
+        li.appendChild(document.createTextNode(pt.t));
+        ol.appendChild(li);
+      });
+      pointsEl.appendChild(ol);
+    } else {
+      pointsEl.style.display = "none";
+    }
+
+    noteEl.textContent = it.note || "";
+    noteEl.style.display = it.note ? "" : "none";
+    countEl.textContent = (idx + 1) + " / " + MP_PAST.length;
+  }
+
+  function open(i){
+    idx = i;
+    lastFocus = document.activeElement;
+    paint();
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("lock");
+    panel.scrollTop = 0;
+    setTimeout(function(){ lb.focus(); }, 60);
+  }
+  function close(){
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("lock");
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function move(d){
+    if(!MP_PAST.length) return;
+    idx = (idx + d + MP_PAST.length) % MP_PAST.length;
+    paint();
+    panel.scrollTop = 0;
+  }
+  function isOpen(){ return lb.classList.contains("open"); }
+
+  document.getElementById("arcClose").addEventListener("click", close);
+  lb.addEventListener("click", function(e){ if(e.target === lb) close(); });
+  prevBtn.addEventListener("click", function(){ move(-1); });
+  nextBtn.addEventListener("click", function(){ move(1); });
+  document.addEventListener("keydown", function(e){
+    if(!isOpen()) return;
+    if(e.key === "Escape"){ close(); }
+    else if(e.key === "ArrowRight"){ e.preventDefault(); move(1); }
+    else if(e.key === "ArrowLeft"){ e.preventDefault(); move(-1); }
+    else if(e.key === "Tab"){
+      var f = Array.prototype.slice.call(panel.querySelectorAll("button:not([disabled]),a[href],[tabindex]:not([tabindex='-1'])"))
+        .filter(function(n){ return n.offsetParent !== null; });
+      if(!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
 })();
 </script>
 
