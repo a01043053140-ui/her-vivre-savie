@@ -656,7 +656,22 @@ h2{
   .arc-figure img{max-height:calc(100svh - 190px)}
 }
 
-@media(min-width:1024px) and (max-width:1200px){.nav{gap:20px}.nav a{letter-spacing:.14em}}
+/* ── 그림 작업실 (매일 한 장) ───────────── */
+.st{background:radial-gradient(72% 54% at 14% 0%,rgba(197,160,89,.13),transparent 62%),linear-gradient(180deg,#FFFDF9,#F4EFE7 58%,#FFFDF9)}
+.st-dna{margin-top:24px;padding:clamp(17px,2.6vw,25px);background:rgba(246,238,223,.62);border-left:2px solid var(--gold);border-radius:2px}
+.st-dna ul{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:11px}
+.st-dna li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;font-size:13.5px;line-height:1.85;color:#574E42}
+.st-dna li b{font-family:var(--serif);font-size:13.5px;font-weight:600;color:var(--gold-d);letter-spacing:.04em;padding-top:1px}
+.st-line{margin-top:24px;padding-top:17px;border-top:1px solid var(--line-gold)}
+.st-line em{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.28em;color:var(--gold-d);text-transform:uppercase}
+.st-line p{margin-top:10px;font-family:var(--serif);font-size:15.5px;line-height:2;color:var(--navy)}
+.st-empty{margin-top:2px;font-size:12.5px;line-height:1.9;color:var(--muted-l)}
+@media(max-width:420px){
+  .st-dna li{grid-template-columns:40px minmax(0,1fr);gap:10px;font-size:13px}
+  .st-line p{font-size:14.5px;line-height:1.95}
+}
+
+@media(min-width:1024px) and (max-width:1360px){.nav{gap:16px}.nav a{letter-spacing:.1em;font-size:11px}}
 
 /* ── 푸터 ───────────────────────────────── */
 .ftr{background:var(--navy-d);color:rgba(237,228,211,.66);padding:clamp(40px,5vw,64px) 0 calc(78px + env(safe-area-inset-bottom))}
@@ -760,6 +775,7 @@ h2{
       <a href="#story">Story</a>
       <a href="#gallery">Gallery</a>
       <a href="#masterpiece">Masterpiece</a>
+      <a href="#studio">Studio</a>
       <a href="#books">Books</a>
       <a href="#music">Music</a>
       <a href="#boutique">Boutique</a>
@@ -780,6 +796,7 @@ h2{
     <a href="#story">스토리 <i>STORY</i></a>
     <a href="#gallery">갤러리 <i>GALLERY</i></a>
     <a href="#masterpiece">명화 <i>DAILY MASTERPIECE</i></a>
+    <a href="#studio">그림 작업실 <i>DRAWING STUDIO</i></a>
     <a href="#books">책과 카드 <i>BOOKS</i></a>
     <a href="#music">노래 <i>MUSIC</i></a>
     <a href="#boutique">부티크 <i>BOUTIQUE</i></a>
@@ -1189,6 +1206,75 @@ h2{
         <p class="mp-arc-lede">지나간 날의 명화도 이 자리에 그대로 걸어 둡니다. 카드를 누르면 그날의 그림과 이야기를 다시 읽을 수 있습니다.</p>
       </div>
       <div class="mp-arc-grid" id="mpPastGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 그림 작업실 (매일 한 장) ── -->
+<section class="sec st" id="studio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Drawing Studio · 그림 작업실</p>
+      <h2>🎨 그림 작업실</h2>
+      <p class="lede">매일 한 장, 그림과 스타일 DNA. 참고 이미지에서 색·빛·질감·구도·여백의 DNA를 뽑아, 그날의 그림을 새로 빚습니다. 한 장씩 이 자리에 겁니다.</p>
+    </div>
+
+    <div class="mp-grid">
+      <figure class="mp-figure reveal">
+        <div class="mp-frame">
+          <img id="stImg" src="art/studio/studio-20261207-time-traveler.jpg"
+               srcset="art/studio/studio-20261207-time-traveler-800.jpg 800w, art/studio/studio-20261207-time-traveler.jpg 1086w"
+               sizes="(min-width:900px) 520px, 92vw" width="1086" height="1448"
+               alt="빗줄기가 쏟아지는 밤 거리, 검은 코트에 새빨간 목도리와 우산을 든 여성이 젖은 길을 걸어간다. 그 뒤로 같은 모습이 겹겹이 번지고, 호박색 가로등 불빛이 물길 위에 비친다."
+               loading="lazy" decoding="async">
+          <span class="mp-no" id="stNo">No. 01</span>
+        </div>
+        <figcaption class="mp-cap" id="stCap"><b>원본</b> — 밤 강가의 왜가리</figcaption>
+      </figure>
+
+      <div class="mp-body reveal">
+        <p class="mp-label" id="stLabel">오늘의 그림 · Drawing Studio</p>
+        <h3 id="stTitle">빗속을 걷는 시간 여행자</h3>
+
+        <dl class="mp-facts" id="stFacts">
+          <div><dt>스타일</dt><dd>어둠 속의 비상 · 통영 밤항 수채</dd></div>
+          <div><dt>날짜</dt><dd>2026년 12월 7일 (월)</dd></div>
+        </dl>
+
+        <div class="st-dna" id="stDna">
+          <p class="mp-points-h">Style DNA · 5</p>
+          <ul>
+            <li><b>색</b><span>짙은 남색 밤과 네이비 바다 위, 호박색·주홍 불빛. 색은 세 가지 안에서만</span></li>
+            <li><b>빛</b><span>광원은 하나. 역광 테두리 빛, 그림자는 깊게</span></li>
+            <li><b>질감</b><span>종이 결이 살아 있는 거친 수채 번짐, 물방울은 작은 점묘</span></li>
+            <li><b>구도</b><span>주인공은 하나, 위쪽 40%는 여백(제목 자리)</span></li>
+            <li><b>여백</b><span>화면 60% 이상을 어둠으로 비워 침묵을 만든다</span></li>
+          </ul>
+        </div>
+
+        <div class="st-line" id="stLine">
+          <em>한 줄 감상</em>
+          <p>원본 사진의 어둠은 새를 감싸는 액자였다. 어둠을 줄이는 대신 어둠 속에서 빛나는 것 하나를 키웠다.</p>
+        </div>
+
+        <p class="mp-note" id="stNote">그림 작업실의 작품은 참고 이미지에서 스타일 DNA를 뽑아 그날 새로 빚은 디지털 아트워크입니다. — 제시 언니</p>
+      </div>
+    </div>
+
+    <!-- ── 지난 그림 모아보기 ───────────────────────────────────────
+         새 그림이 올라오면, 직전 '오늘의 그림' 정보를 아래 스크립트의
+         STUDIO_PAST 배열 맨 앞에 그대로 옮겨 넣으면 이 목록의 첫 카드가 됩니다.
+         (이미지는 art/studio/studio-YYYYMMDD-*.jpg 와 -800.jpg 를 함께 올립니다.) -->
+    <div class="mp-arc" id="past-studio">
+      <div class="mp-arc-head reveal">
+        <div>
+          <p class="mp-arc-eyebrow">Past Works</p>
+          <h3 class="mp-arc-title">지난 그림 모아보기 <span class="mp-arc-total" id="stPastTotal"></span></h3>
+        </div>
+        <p class="mp-arc-lede">작업실에서 그린 지난 그림도 이 자리에 그대로 걸어 둡니다. 카드를 누르면 그날의 그림과 스타일 DNA를 다시 볼 수 있습니다.</p>
+      </div>
+      <div class="mp-arc-grid" id="stPastGrid"></div>
+      <p class="st-empty" id="stPastEmpty">아직 내려온 그림이 없습니다. 오늘의 그림이 내려오면 이 자리에 걸립니다.</p>
     </div>
   </div>
 </section>
@@ -1771,6 +1857,7 @@ h2{
       <a href="#story">Story</a>
       <a href="#gallery">Gallery</a>
       <a href="#masterpiece">Masterpiece</a>
+      <a href="#studio">Studio</a>
       <a href="#books">Books</a>
       <a href="#music">Music</a>
       <a href="#boutique">Boutique</a>
@@ -1826,6 +1913,30 @@ h2{
         <button type="button" id="arcPrev">‹ 이전 그림</button>
         <span class="arc-count" id="arcCount"></span>
         <button type="button" id="arcNext">다음 그림 ›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 지난 그림 상세 보기 ── -->
+<div class="arc-lb" id="stLb" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="stDTitle" tabindex="-1">
+  <div class="arc-panel" role="document">
+    <button class="arc-close" type="button" id="stDClose" aria-label="닫기">✕</button>
+    <figure class="arc-figure">
+      <img id="stDImg" src="" alt="" decoding="async">
+      <figcaption class="arc-cap" id="stDCap"></figcaption>
+    </figure>
+    <div class="arc-body">
+      <p class="arc-label" id="stDLabel"></p>
+      <h3 id="stDTitle"></h3>
+      <dl class="mp-facts" id="stDFacts"></dl>
+      <div class="st-dna" id="stDDna"></div>
+      <div class="st-line" id="stDLine"></div>
+      <p class="mp-note" id="stDNote"></p>
+      <div class="arc-nav" id="stDNav">
+        <button type="button" id="stDPrev">‹ 이전 그림</button>
+        <span class="arc-count" id="stDCount"></span>
+        <button type="button" id="stDNext">다음 그림 ›</button>
       </div>
     </div>
   </div>
@@ -1894,7 +2005,7 @@ h2{
   window.addEventListener("scroll", onScroll, {passive:true});
 
   /* ── 스크롤 스파이 ── */
-  var spyMap = ["home","story","gallery","masterpiece","books","music","boutique","journal","guestbook","contact"];
+  var spyMap = ["home","story","gallery","masterpiece","studio","books","music","boutique","journal","guestbook","contact"];
   var spyLinks = $$("[data-spy]");
   function spy(y){
     var cur = "home";
@@ -2492,6 +2603,206 @@ h2{
   document.addEventListener("keydown", function(e){
     if(!isOpen()) return;
     if(e.key === "Escape"){ close(); }
+    else if(e.key === "ArrowRight"){ e.preventDefault(); move(1); }
+    else if(e.key === "ArrowLeft"){ e.preventDefault(); move(-1); }
+    else if(e.key === "Tab"){
+      var f = Array.prototype.slice.call(panel.querySelectorAll("button:not([disabled]),a[href],[tabindex]:not([tabindex='-1'])"))
+        .filter(function(n){ return n.offsetParent !== null; });
+      if(!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+
+<script>
+/* ── 그림 작업실 · 매일 한 장 ────────────────────────────────────
+   새 그림을 올릴 때 고치는 곳은 아래 두 군데뿐입니다.
+   ① STUDIO_NOW = { ... }  ← 오늘의 그림 값(제목·날짜·스타일·DNA·한 줄·이미지)으로 교체
+   ② 교체 전 STUDIO_NOW 내용을 STUDIO_PAST = [ ... ] 배열의 "맨 앞"에 그대로 넣기
+   · img  : art/studio/studio-YYYYMMDD-작품명.jpg  (크게 보기)
+   · thumb: art/studio/studio-YYYYMMDD-작품명-800.jpg (목록 썸네일)
+   · dna  : { k: "색", v: "설명" } 5줄   · line: 그날의 한 줄 감상 */
+(function(){
+  "use strict";
+
+  /* ① 오늘의 그림 */
+  var STUDIO_NOW = {
+    no: "No. 01",
+    date: "2026. 12. 07.",
+    dateKo: "2026년 12월 7일 (월)",
+    title: "빗속을 걷는 시간 여행자",
+    style: "어둠 속의 비상 · 통영 밤항 수채",
+    img: "art/studio/studio-20261207-time-traveler.jpg",
+    thumb: "art/studio/studio-20261207-time-traveler-800.jpg",
+    w: 1086, h: 1448,
+    alt: "빗줄기가 쏟아지는 밤 거리, 검은 코트에 새빨간 목도리와 우산을 든 여성이 젖은 길을 걸어간다. 그 뒤로 같은 모습이 겹겹이 번지고, 호박색 가로등 불빛이 물길 위에 비친다.",
+    cap: "원본 — 밤 강가의 왜가리",
+    dna: [
+      { k: "색", v: "짙은 남색 밤과 네이비 바다 위, 호박색·주홍 불빛. 색은 세 가지 안에서만" },
+      { k: "빛", v: "광원은 하나. 역광 테두리 빛, 그림자는 깊게" },
+      { k: "질감", v: "종이 결이 살아 있는 거친 수채 번짐, 물방울은 작은 점묘" },
+      { k: "구도", v: "주인공은 하나, 위쪽 40%는 여백(제목 자리)" },
+      { k: "여백", v: "화면 60% 이상을 어둠으로 비워 침몽을 만든다" }
+    ],
+    line: "원본 사진의 어둠은 새를 감싸는 액자였다. 어둠을 줄이는 대신 어둠 속에서 빛나는 것 하나를 키웠다.",
+    note: "그림 작업실의 작품은 참고 이미지에서 스타일 DNA를 뽑아 그날 새로 빚은 디지털 아트워크입니다. — 제시 언니"
+  };
+
+  /* ② 지난 그림 (최신이 맨 앞) */
+  var STUDIO_PAST = [];
+
+  var byId = function(id){ return document.getElementById(id); };
+  function el(tag, cls, txt){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(txt != null) e.textContent = txt;
+    return e;
+  }
+  function capInto(host, cap){
+    host.textContent = "";
+    var p = (cap || "").split(" — ");
+    host.appendChild(el("b", null, p[0]));
+    if(p[1]) host.appendChild(document.createTextNode(" — " + p[1]));
+  }
+  function factsInto(dl, it){
+    dl.textContent = "";
+    [["스타일", it.style], ["날짜", it.dateKo || it.date]].forEach(function(row){
+      var d = el("div");
+      d.appendChild(el("dt", null, row[0]));
+      d.appendChild(el("dd", null, row[1]));
+      dl.appendChild(d);
+    });
+  }
+  function dnaInto(host, list){
+    host.textContent = "";
+    list = list || [];
+    host.appendChild(el("p", "mp-points-h", "Style DNA · " + list.length));
+    var ul = el("ul");
+    list.forEach(function(d){
+      var li = el("li");
+      li.appendChild(el("b", null, d.k));
+      li.appendChild(el("span", null, d.v));
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+  }
+  function lineInto(host, text){
+    host.textContent = "";
+    host.appendChild(el("em", null, "한 줄 감상"));
+    host.appendChild(el("p", null, text || ""));
+  }
+
+  /* 오늘의 그림 그리기 */
+  function paintNow(){
+    var it = STUDIO_NOW, img = byId("stImg");
+    if(!img) return;
+    img.src = it.img;
+    if(it.thumb) img.setAttribute("srcset", it.thumb + " 800w, " + it.img + " " + (it.w || 1280) + "w");
+    else img.removeAttribute("srcset");
+    img.alt = it.alt || it.title;
+    if(it.w) img.width = it.w;
+    if(it.h) img.height = it.h;
+    byId("stNo").textContent = it.no;
+    byId("stTitle").textContent = it.title;
+    capInto(byId("stCap"), it.cap);
+    factsInto(byId("stFacts"), it);
+    dnaInto(byId("stDna"), it.dna);
+    lineInto(byId("stLine"), it.line);
+    var note = byId("stNote");
+    note.textContent = it.note || "";
+    note.style.display = it.note ? "" : "none";
+  }
+
+  var grid = byId("stPastGrid");
+  if(!grid) return;
+  paintNow();
+
+  /* 지난 그림 그리기 */
+  var totalEl = byId("stPastTotal"), emptyEl = byId("stPastEmpty");
+  STUDIO_PAST.forEach(function(it, i){
+    var card = el("button", "mp-arc-card");
+    card.type = "button";
+    card.setAttribute("aria-label", it.no + " " + it.date + " " + it.title + " 다시 보기");
+
+    var th = el("span", "mp-arc-thumb");
+    var im = el("img");
+    im.src = it.thumb || it.img;
+    im.alt = it.alt || "";
+    im.loading = "lazy";
+    im.decoding = "async";
+    th.appendChild(im);
+    th.appendChild(el("span", "mp-arc-no", it.no));
+
+    var meta = el("span", "mp-arc-meta");
+    meta.appendChild(el("span", "mp-arc-date", it.date));
+    meta.appendChild(el("span", "mp-arc-artist", it.style));
+    meta.appendChild(el("span", "mp-arc-name", it.title));
+    meta.appendChild(el("span", "mp-arc-more", "다시 보기"));
+
+    card.appendChild(th);
+    card.appendChild(meta);
+    card.addEventListener("click", function(){ openAt(i); });
+    grid.appendChild(card);
+  });
+  if(totalEl) totalEl.textContent = STUDIO_PAST.length ? STUDIO_PAST.length + "점" : "";
+  if(emptyEl) emptyEl.style.display = STUDIO_PAST.length ? "none" : "";
+
+  /* 상세 보기 */
+  var lb = byId("stLb"), panel = lb.querySelector(".arc-panel");
+  var idx = 0, lastFocus = null;
+  byId("stDNav").style.display = STUDIO_PAST.length > 1 ? "flex" : "none";
+
+  function paintDetail(){
+    var it = STUDIO_PAST[idx];
+    if(!it) return;
+    var img = byId("stDImg");
+    img.src = it.img;
+    img.alt = it.alt || "";
+    capInto(byId("stDCap"), it.cap);
+    byId("stDLabel").textContent = it.no + " · " + it.date;
+    byId("stDTitle").textContent = it.title;
+    factsInto(byId("stDFacts"), it);
+    dnaInto(byId("stDDna"), it.dna);
+    lineInto(byId("stDLine"), it.line);
+    var note = byId("stDNote");
+    note.textContent = it.note || "";
+    note.style.display = it.note ? "" : "none";
+    byId("stDCount").textContent = (idx + 1) + " / " + STUDIO_PAST.length;
+  }
+  function openAt(i){
+    idx = i;
+    lastFocus = document.activeElement;
+    paintDetail();
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("lock");
+    panel.scrollTop = 0;
+    setTimeout(function(){ lb.focus(); }, 60);
+  }
+  function closeLb(){
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("lock");
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function move(d){
+    if(STUDIO_PAST.length < 2) return;
+    idx = (idx + d + STUDIO_PAST.length) % STUDIO_PAST.length;
+    paintDetail();
+    panel.scrollTop = 0;
+  }
+  function isOpen(){ return lb.classList.contains("open"); }
+
+  byId("stDClose").addEventListener("click", closeLb);
+  lb.addEventListener("click", function(e){ if(e.target === lb) closeLb(); });
+  byId("stDPrev").addEventListener("click", function(){ move(-1); });
+  byId("stDNext").addEventListener("click", function(){ move(1); });
+  document.addEventListener("keydown", function(e){
+    if(!isOpen()) return;
+    if(e.key === "Escape"){ closeLb(); }
     else if(e.key === "ArrowRight"){ e.preventDefault(); move(1); }
     else if(e.key === "ArrowLeft"){ e.preventDefault(); move(-1); }
     else if(e.key === "Tab"){
