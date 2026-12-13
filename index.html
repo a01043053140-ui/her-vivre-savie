@@ -1233,39 +1233,39 @@ h2{
     <div class="mp-grid">
       <figure class="mp-figure reveal">
         <div class="mp-frame">
-          <img id="stImg" src="art/studio/studio-20261207-time-traveler.jpg"
-               srcset="art/studio/studio-20261207-time-traveler-800.jpg 800w, art/studio/studio-20261207-time-traveler.jpg 1086w"
-               sizes="(min-width:900px) 520px, 92vw" width="1086" height="1448"
-               alt="빗줄기가 쏟아지는 밤 거리, 검은 코트에 새빨간 목도리와 우산을 든 여성이 젖은 길을 걸어간다. 그 뒤로 같은 모습이 겹겹이 번지고, 호박색 가로등 불빛이 물길 위에 비친다."
+          <img id="stImg" src="art/studio/studio-20261213-black-night-white-breath.jpg"
+               srcset="art/studio/studio-20261213-black-night-white-breath-800.jpg 800w, art/studio/studio-20261213-black-night-white-breath.jpg 1024w"
+               sizes="(min-width:900px) 520px, 92vw" width="1024" height="1536"
+               alt="칠흑 같은 검은 바탕 위에 하얀 선으로만 그린 숏컷 여성의 옆얼굴. 눈을 감고 고요히 목을 젖힌 채 손끝에 칼라 꽃 한 송이를 들고 있다."
                loading="lazy" decoding="async">
-          <span class="mp-no" id="stNo">No. 01</span>
+          <span class="mp-no" id="stNo">No. 02</span>
         </div>
-        <figcaption class="mp-cap" id="stCap"><b>원본</b> — 밤 강가의 왜가리</figcaption>
+        <figcaption class="mp-cap" id="stCap"><b>글귀</b> — 하루의 소음을 모두 끄고,<br>가장 단순하고 고요한 선으로 돌아오는 밤.<br>어둠 속에서 비로소 나만의 꽃 한 송이가 피어납니다.</figcaption>
       </figure>
 
       <div class="mp-body reveal">
         <p class="mp-label" id="stLabel">오늘의 그림 · Drawing Studio</p>
-        <h3 id="stTitle">빗속을 걷는 시간 여행자</h3>
+        <h3 id="stTitle">검은 밤, 하얀 숨</h3>
 
         <dl class="mp-facts" id="stFacts">
-          <div><dt>스타일</dt><dd>어둠 속의 비상 · 통영 밤항 수채</dd></div>
-          <div><dt>날짜</dt><dd>2026년 12월 7일 (월)</dd></div>
+          <div><dt>스타일</dt><dd>칠흑 위의 하얀 선 · 미니멀 라인 드로잉</dd></div>
+          <div><dt>날짜</dt><dd>2026년 12월 13일 (일)</dd></div>
         </dl>
 
         <div class="st-dna" id="stDna">
           <p class="mp-points-h">Style DNA · 5</p>
           <ul>
-            <li><b>색</b><span>짙은 남색 밤과 네이비 바다 위, 호박색·주홍 불빛. 색은 세 가지 안에서만</span></li>
-            <li><b>빛</b><span>광원은 하나. 역광 테두리 빛, 그림자는 깊게</span></li>
-            <li><b>질감</b><span>종이 결이 살아 있는 거친 수채 번짐, 물방울은 작은 점묘</span></li>
-            <li><b>구도</b><span>주인공은 하나, 위쪽 40%는 여백(제목 자리)</span></li>
-            <li><b>여백</b><span>화면 60% 이상을 어둠으로 비워 침묵을 만든다</span></li>
+            <li><b>대비</b><span>칠흑 같은 검은 바탕과 빛처럼 흐르는 하얀 선의 대비</span></li>
+            <li><b>선</b><span>색과 명암을 비워낸 미니멀 라인 드로잉</span></li>
+            <li><b>형</b><span>숏컷의 실루엣과 고요히 젖힌 목선의 우아한 여백</span></li>
+            <li><b>꽃</b><span>손끝에 담긴 칼라 꽃 한 송이로 완성된 절제된 서정</span></li>
+            <li><b>여운</b><span>설명 없이 선의 흐름만으로 남기는 깊은 밤의 여운</span></li>
           </ul>
         </div>
 
-        <div class="st-line" id="stLine">
+        <div class="st-line" id="stLine" style="display:none">
           <em>한 줄 감상</em>
-          <p>원본 사진의 어둠은 새를 감싸는 액자였다. 어둠을 줄이는 대신 어둠 속에서 빛나는 것 하나를 키웠다.</p>
+          <p></p>
         </div>
 
         <p class="mp-note" id="stNote">그림 작업실의 작품은 참고 이미지에서 스타일 DNA를 뽑아 그날 새로 빚은 디지털 아트워크입니다. — 제시 언니</p>
@@ -2785,29 +2785,51 @@ h2{
 
   /* ① 오늘의 그림 */
   var STUDIO_NOW = {
-    no: "No. 01",
-    date: "2026. 12. 07.",
-    dateKo: "2026년 12월 7일 (월)",
-    title: "빗속을 걷는 시간 여행자",
-    style: "어둠 속의 비상 · 통영 밤항 수채",
-    img: "art/studio/studio-20261207-time-traveler.jpg",
-    thumb: "art/studio/studio-20261207-time-traveler-800.jpg",
-    w: 1086, h: 1448,
-    alt: "빗줄기가 쏟아지는 밤 거리, 검은 코트에 새빨간 목도리와 우산을 든 여성이 젖은 길을 걸어간다. 그 뒤로 같은 모습이 겹겹이 번지고, 호박색 가로등 불빛이 물길 위에 비친다.",
-    cap: "원본 — 밤 강가의 왜가리",
+    no: "No. 02",
+    date: "2026. 12. 13.",
+    dateKo: "2026년 12월 13일 (일)",
+    title: "검은 밤, 하얀 숨",
+    style: "칠흑 위의 하얀 선 · 미니멀 라인 드로잉",
+    img: "art/studio/studio-20261213-black-night-white-breath.jpg",
+    thumb: "art/studio/studio-20261213-black-night-white-breath-800.jpg",
+    w: 1024, h: 1536,
+    alt: "칠흑 같은 검은 바탕 위에 하얀 선으로만 그린 숏컷 여성의 옆얼굴. 눈을 감고 고요히 목을 젖힌 채 손끝에 칼라 꽃 한 송이를 들고 있다.",
+    cap: "글귀 — 하루의 소음을 모두 끄고,\n가장 단순하고 고요한 선으로 돌아오는 밤.\n어둠 속에서 비로소 나만의 꽃 한 송이가 피어납니다.",
     dna: [
-      { k: "색", v: "짙은 남색 밤과 네이비 바다 위, 호박색·주홍 불빛. 색은 세 가지 안에서만" },
-      { k: "빛", v: "광원은 하나. 역광 테두리 빛, 그림자는 깊게" },
-      { k: "질감", v: "종이 결이 살아 있는 거친 수채 번짐, 물방울은 작은 점묘" },
-      { k: "구도", v: "주인공은 하나, 위쪽 40%는 여백(제목 자리)" },
-      { k: "여백", v: "화면 60% 이상을 어둠으로 비워 침묵을 만든다" }
+      { k: "대비", v: "칠흑 같은 검은 바탕과 빛처럼 흐르는 하얀 선의 대비" },
+      { k: "선", v: "색과 명암을 비워낸 미니멀 라인 드로잉" },
+      { k: "형", v: "숏컷의 실루엣과 고요히 젖힌 목선의 우아한 여백" },
+      { k: "꽃", v: "손끝에 담긴 칼라 꽃 한 송이로 완성된 절제된 서정" },
+      { k: "여운", v: "설명 없이 선의 흐름만으로 남기는 깊은 밤의 여운" }
     ],
-    line: "원본 사진의 어둠은 새를 감싸는 액자였다. 어둠을 줄이는 대신 어둠 속에서 빛나는 것 하나를 키웠다.",
+    line: "",
     note: "그림 작업실의 작품은 참고 이미지에서 스타일 DNA를 뽑아 그날 새로 빚은 디지털 아트워크입니다. — 제시 언니"
   };
 
   /* ② 지난 그림 (최신이 맨 앞) */
-  var STUDIO_PAST = [];
+  var STUDIO_PAST = [
+    {
+      no: "No. 01",
+      date: "2026. 12. 07.",
+      dateKo: "2026년 12월 7일 (월)",
+      title: "빗속을 걷는 시간 여행자",
+      style: "어둠 속의 비상 · 통영 밤항 수채",
+      img: "art/studio/studio-20261207-time-traveler.jpg",
+      thumb: "art/studio/studio-20261207-time-traveler-800.jpg",
+      w: 1086, h: 1448,
+      alt: "빗줄기가 쏟아지는 밤 거리, 검은 코트에 새빨간 목도리와 우산을 든 여성이 젖은 길을 걸어간다. 그 뒤로 같은 모습이 겹겹이 번지고, 호박색 가로등 불빛이 물길 위에 비친다.",
+      cap: "원본 — 밤 강가의 왜가리",
+      dna: [
+        { k: "색", v: "짙은 남색 밤과 네이비 바다 위, 호박색·주홍 불빛. 색은 세 가지 안에서만" },
+        { k: "빛", v: "광원은 하나. 역광 테두리 빛, 그림자는 깊게" },
+        { k: "질감", v: "종이 결이 살아 있는 거친 수채 번짐, 물방울은 작은 점묘" },
+        { k: "구도", v: "주인공은 하나, 위쪽 40%는 여백(제목 자리)" },
+        { k: "여백", v: "화면 60% 이상을 어둠으로 비워 침묵을 만든다" }
+      ],
+      line: "원본 사진의 어둠은 새를 감싸는 액자였다. 어둠을 줄이는 대신 어둠 속에서 빛나는 것 하나를 키웠다.",
+      note: "그림 작업실의 작품은 참고 이미지에서 스타일 DNA를 뽑아 그날 새로 빚은 디지털 아트워크입니다. — 제시 언니"
+    }
+  ];
 
   var byId = function(id){ return document.getElementById(id); };
   function el(tag, cls, txt){
@@ -2820,7 +2842,12 @@ h2{
     host.textContent = "";
     var p = (cap || "").split(" — ");
     host.appendChild(el("b", null, p[0]));
-    if(p[1]) host.appendChild(document.createTextNode(" — " + p[1]));
+    if(p[1]){
+      p[1].split("\n").forEach(function(ln, i){
+        if(i) host.appendChild(document.createElement("br"));
+        host.appendChild(document.createTextNode((i ? "" : " — ") + ln));
+      });
+    }
   }
   function factsInto(dl, it){
     dl.textContent = "";
@@ -2846,8 +2873,10 @@ h2{
   }
   function lineInto(host, text){
     host.textContent = "";
+    if(!text){ host.style.display = "none"; return; }
+    host.style.display = "";
     host.appendChild(el("em", null, "한 줄 감상"));
-    host.appendChild(el("p", null, text || ""));
+    host.appendChild(el("p", null, text));
   }
 
   /* 오늘의 그림 그리기 */
