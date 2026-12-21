@@ -308,6 +308,12 @@ h2{
 .teaser p{margin-top:14px;font-size:14px;line-height:1.95;color:rgba(237,228,211,.76);max-width:60ch;position:relative;z-index:1}
 .teaser .t-parts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:1}
 .teaser .t-parts span{font-size:11.5px;letter-spacing:.08em;color:#E7D9BE;border:1px solid rgba(237,228,211,.18);border-radius:999px;padding:7px 13px}
+.teaser .t-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px;position:relative;z-index:1}
+.teaser .t-book{display:inline-flex;align-items:center;gap:14px;max-width:100%;padding:8px 20px 8px 8px;border:1px solid rgba(227,203,150,.42);border-radius:4px;background:rgba(8,12,20,.34);color:#F5EAD4;text-decoration:none;transition:border-color .3s,background .3s,transform .3s}
+.teaser .t-book:hover{border-color:var(--gold-l);background:rgba(8,12,20,.52);transform:translateY(-2px)}
+.teaser .t-book img{width:118px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:2px;flex:none;display:block;box-shadow:0 10px 18px -12px rgba(0,0,0,.85)}
+.teaser .t-book b{display:block;font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.02em;line-height:1.5;color:#FBF3E2}
+.teaser .t-book small{display:block;margin-top:3px;font-size:11px;letter-spacing:.1em;color:var(--gold-l);font-weight:500;line-height:1.6}
 .cards-head{margin-top:clamp(46px,6vw,78px)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
 .card{position:relative}
@@ -576,6 +582,16 @@ h2{
 .film-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:16px;font-size:11px;letter-spacing:.1em;color:rgba(227,203,150,.84)}
 .film-meta span{padding:5px 11px;border:1px solid rgba(227,203,150,.32);border-radius:999px}
 .film-note{position:relative;z-index:1;margin-top:14px;font-size:13.5px;line-height:1.95;color:rgba(237,228,211,.78);max-width:64ch}
+.film-card + .film-card{margin-top:clamp(22px,3vw,36px)}
+.film-title{position:relative;z-index:1;font-family:var(--serif);font-weight:500;font-size:clamp(18px,2.2vw,24px);color:#FAF3E4;line-height:1.45;margin-top:18px}
+.film-title:first-child{margin-top:0;margin-bottom:16px}
+.film-title small{font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--gold-l);margin-left:8px;font-weight:500}
+.film-actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.film-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;background:linear-gradient(135deg,#E2C595,#C5A059);color:#1A1408;font-size:13px;font-weight:700;letter-spacing:.02em;line-height:1.4;text-decoration:none;box-shadow:0 14px 26px -18px rgba(197,160,89,.9);transition:transform .3s,box-shadow .3s}
+.film-btn:hover{transform:translateY(-2px);box-shadow:0 18px 30px -16px rgba(197,160,89,.95)}
+.film-btn-sub{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border:1px solid rgba(227,203,150,.46);border-radius:999px;color:#F2E4C7;font-size:12.5px;letter-spacing:.04em;line-height:1.4;text-decoration:none;transition:background .3s,border-color .3s}
+.film-btn-sub:hover{background:rgba(197,160,89,.16);border-color:rgba(227,203,150,.8)}
+@media(max-width:560px){.teaser .t-book{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:10px 14px 14px;width:100%}.teaser .t-book img{width:100%}.film-btn,.film-btn-sub{width:100%}}
 
 /* ── 오후 3시의 명화 ─────────────────────── */
 .mp{background:radial-gradient(72% 54% at 86% 2%,rgba(197,160,89,.14),transparent 62%),linear-gradient(180deg,#FFFDF9,#F5EEE1 56%,#FFFDF9)}
@@ -1324,6 +1340,12 @@ h2{
         <span>2부 어른의 뒤풀이</span>
         <span>그림 · 글 제시 언니</span>
       </div>
+      <div class="t-actions">
+        <a class="t-book" href="flipbook.html" target="_blank" rel="noopener" aria-label="『바람이 머무는 자리에서』 3D 플립북 새 창에서 열기">
+          <img src="video/baram-poetry-book-spread.jpg" alt="『바람이 머무는 자리에서』 플립북 펼침면 미리보기" loading="lazy" width="1280" height="720">
+          <span><b>📖 3D 책장 직접 넘겨보기 (플립북)</b><small>손으로 페이지를 넘기며 미리 읽어 보세요 · 새 창에서 열림</small></span>
+        </a>
+      </div>
     </div>
 
     <div class="cards-head sec-head reveal">
@@ -1458,11 +1480,30 @@ h2{
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow">Special Film</p>
-      <h2>〈슬기로운 간병생활 714호〉 시화집 영상</h2>
-      <p class="lede">병실에서 함께 지낸 사람들의 사진과 시를 모아 만든 영상입니다. 함께한 분들의 동의를 받아 이 자리에 올립니다.</p>
+      <h2>영상으로 만나는 시화집</h2>
+      <p class="lede">그림에세이 『바람이 머무는 자리에서』의 3D 책 넘김 영상과, 병실에서 함께 지낸 사람들의 사진과 시를 모은 〈슬기로운 간병생활 714호〉 시화집 영상을 이 자리에 올립니다.</p>
     </div>
 
-    <div class="film-card reveal">
+    <article class="film-card reveal" id="baramFilm">
+      <h3 class="film-title">『바람이 머무는 자리에서』 <small>3D 책 넘김 시화집 영상</small></h3>
+      <div class="film-frame">
+        <video id="baramFilmVideo" controls playsinline preload="metadata" poster="video/baram-poetry-book-poster.jpg" style="width:100%; border-radius:12px;" aria-label="『바람이 머무는 자리에서』 3D 책 넘김 시화집 영상">
+          <source src="video/baram-poetry-book-narrated.mp4" type="video/mp4">
+          브라우저가 동영상 재생을 지원하지 않습니다. <a href="video/baram-poetry-book-narrated.mp4">영상 파일 바로 열기</a>
+        </video>
+      </div>
+      <div class="film-meta">
+        <span>3D 책 넘김</span><span>1분 43초</span><span>여성 낭송 · 에릭 사티 피아노</span><span>그림과 글 · 제시 언니</span>
+      </div>
+      <p class="film-note">그림에세이 『바람이 머무는 자리에서』의 3D 책 넘김 시화집 영상입니다. 한 장씩 넘어가는 책 위로 그림과 글이 펼쳐지고, 잔잔한 여성 낭송과 에릭 사티의 피아노, 종이 넘기는 소리가 함께 흐릅니다. 아래 버튼을 누르면 같은 책을 손으로 직접 넘겨 보는 3D 플립북이 열립니다.</p>
+      <div class="film-actions">
+        <a class="film-btn" href="flipbook.html" target="_blank" rel="noopener">📖 3D 책장 직접 넘겨보기 (플립북)</a>
+        <a class="film-btn-sub" href="video/baram-poetry-book-narrated.mp4" target="_blank" rel="noopener">영상 파일 따로 보기</a>
+      </div>
+    </article>
+
+    <article class="film-card reveal">
+      <h3 class="film-title">〈슬기로운 간병생활 714호〉 <small>시화집 영상</small></h3>
       <div class="film-frame">
         <video id="poetryFilm" controls playsinline preload="metadata" poster="video/714-poetry-book-poster.jpg" style="width:100%; border-radius:12px;">
           <source src="video/714-poetry-book-ver1.mp4" type="video/mp4">
@@ -1473,7 +1514,7 @@ h2{
         <span>시화집 영상</span><span>2분 56초</span><span>사진과 글 · 714호 보호자 모임</span><span>제작 · 제시 언니</span>
       </div>
       <p class="film-note">간병의 시간을 함께 버틴 사람들이 서로에게 건네는 사진과 시를 한 편의 영상으로 묶었습니다. 영상에 나오는 분들은 모두 촬영과 공개에 동의해 주셨습니다.</p>
-    </div>
+    </article>
   </div>
 </section>
 
