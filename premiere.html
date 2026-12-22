@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c1624">
+<title>통영 홍보영상 시사회 | Her 비브르 사비</title>
+<meta name="description" content="통영 홍보영상 시사회 — 〈투나잇 통영〉과 〈두 화가, 다시 통영에 오다〉 두 편을 나란히 보고, 마음에 닿은 편에 원픽 도장·별점·공감 포인트를 남겨 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Her 비브르 사비">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="통영 홍보영상 시사회 — 두 편의 통영, 한 밤의 상영">
+<meta property="og:description" content="62초와 61초. 바다 앞 스크린에 걸린 통영 홍보영상 두 편을 나란히 보고, 마음에 닿은 편에 원픽 도장을 찍어 주세요.">
+<meta property="og:url" content="https://a01043053140-ui.github.io/her-vivre-savie/premiere.html">
+<meta property="og:image" content="https://a01043053140-ui.github.io/her-vivre-savie/premiere/poster_a.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;800;900&display=swap">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   own-look.md — 이 페이지가 될 수 있는 세 가지 (재질도 색도 다르게)
+
+   1. 남해 밤바다 야외 시사회 — 방파제 끝에 세운 은막 두 폭, 짙은 밤바다 위로
+      수은등 대신 시사회 골드 불빛, 파도 끝에 청록이 번지는 자리. (재질: 밤물결·은막·금빛 도장)
+   2. 영화제 스크리닝 룸 — 붉은 융단 좌석과 어두운 극장, 투사광 한 줄기, 종이 티켓. (재질: 융단·필름·종이)
+   3. 시사회 티켓 부스의 금박 스탬프 패스 — 크림색 두꺼운 종이에 금박 테두리와 압인 도장. (재질: 압인 종이·금박)
+
+   고른 것: 1번, 남해 밤바다 야외 시사회.
+   통영은 밤바다와 불꽃·별빛투어(〈투나잇 통영〉), 그리고 디피랑의 밤빛(〈두 화가〉)이 두 편의
+   공통 무대라서 '해 질 녘 바다 앞에서 두 편을 나란히 트는 밤'이 이 요청에만 맞는 자리다.
+   바탕색: 깊은 밤바다 #0c1624 (맨 위 수평선 쪽은 #08101b, 아래 물빛은 청록이 아주 옅게 번짐).
+   앉히는 법: 두 편의 영상은 방파제에 세운 스크린처럼 화면(16:9)이 먼저 보이고, 그 아래로
+   영화제 리플릿처럼 작품 번호·제목·한 줄 소개가 내려앉는다. 원픽은 스크린 위에 금빛
+   '원픽' 도장이 쾅 찍히는 것으로 답하고, 득표는 아래에 떠 있는 밤물결 띠(금/청록)로 보인다.
+   글꼴: 제목 Hahmlet(영화제 포스터의 명조), 본문 Pretendard.
+
+   영상 두 편은 mini-app 폴더에 mp4를 직접 넣을 수 없어(폴더 허용 형식에 mp4 없음),
+   폰 화면에 맞춰 960×540·H.264 Main·faststart로 가볍게(각 약 4.2~4.3MB) 인코딩한 뒤
+   base64 조각으로 film-a-1.js … film-b-2.js에 나눠 실었다. 페이지가 켜지면 이 조각을
+   Blob(video/mp4)으로 붙여 <video>에 물린다 — 인터넷 없이도, 보기 전용 링크에서도 재생된다.
+   원본 1080p는 downloads/에 그대로 있다.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --sea:#0c1624;
+  --sea-deep:#08101b;
+  --sea-high:#152941;
+  --card:rgba(19,36,58,.82);
+  --card-line:rgba(214,232,248,.14);
+  --ink:#eef3f8;
+  --ink-2:#bccbda;
+  --ink-3:#93a8bd;
+  --gold:#e8b85a;
+  --gold-hi:#f6d38a;
+  --gold-deep:#c9963a;
+  --gold-soft:rgba(232,184,90,.16);
+  --gold-line:rgba(232,184,90,.42);
+  --teal:#4fb8b3;
+  --teal-hi:#7ad6d1;
+  --teal-soft:rgba(79,184,179,.16);
+  --teal-line:rgba(79,184,179,.45);
+  --display:Hahmlet,"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Apple SD Gothic Neo",serif;
+  --font:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--sea)}
+body{
+  margin:0;min-height:100dvh;color:var(--ink);font-family:var(--font);
+  line-height:1.55;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(760px 480px at 50% -6%, rgba(232,184,90,.16), transparent 64%),
+    radial-gradient(900px 560px at 50% 112%, rgba(79,184,179,.20), transparent 62%),
+    radial-gradient(520px 380px at 100% 34%, rgba(79,184,179,.08), transparent 70%),
+    linear-gradient(180deg, var(--sea-deep) 0%, var(--sea) 46%, #0d1b2c 100%);
+  background-attachment:fixed;
+}
+button{font-family:inherit;color:inherit}
+[hidden]{display:none !important}
+
+.wrap{
+  max-width:1180px;margin:0 auto;
+  padding:18px 16px calc(142px + env(safe-area-inset-bottom));
+}
+
+/* ── 마리퀴(시사회 간판) ── */
+.marquee{padding:14px 6px 18px;text-align:center}
+.eyebrow{
+  margin:0 0 10px;font-size:13.5px;font-weight:700;letter-spacing:.14em;
+  color:var(--gold);
+}
+.marquee h1{
+  margin:0;font-family:var(--display);font-weight:800;
+  font-size:clamp(30px,7.4vw,50px);line-height:1.18;letter-spacing:-.01em;
+  color:#fbf3e2;
+  text-shadow:0 0 34px rgba(232,184,90,.25);
+}
+.marquee h1 em{font-style:normal;color:var(--gold)}
+.lede{
+  margin:12px auto 0;max-width:560px;font-size:15px;line-height:1.65;color:var(--ink-2);
+}
+.lede .dot{color:var(--teal);padding:0 2px}
+
+/* ── 밤물결 득표 띠 (폰: 화면 아래 둥둥, 와이드: 상단에 고정) ── */
+.tally{
+  position:fixed;left:12px;right:12px;bottom:0;z-index:20;
+  padding:11px 14px calc(11px + env(safe-area-inset-bottom));
+  border-radius:20px 20px 0 0;
+  background:rgba(11,23,39,.94);
+  border:1px solid var(--card-line);border-bottom:0;
+  box-shadow:0 -14px 36px -18px rgba(0,0,0,.95), 0 0 0 1px rgba(8,16,27,.6);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.tally-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+.tally-head h2{margin:0;font-size:13.5px;font-weight:800;letter-spacing:.02em;color:var(--ink-2)}
+.tally-state{font-size:12.5px;color:var(--ink-3);text-align:right}
+.tally-state b{color:var(--gold);font-weight:700}
+.bar{
+  display:flex;height:12px;border-radius:99px;overflow:hidden;
+  background:rgba(214,232,248,.09);
+}
+.bar i{display:block;height:100%;transition:width .55s cubic-bezier(.2,.8,.2,1);border-radius:99px}
+.bar .bar-a{width:50%;background:linear-gradient(90deg,var(--gold-deep),var(--gold-hi));opacity:.28}
+.bar .bar-b{width:50%;background:linear-gradient(90deg,var(--teal),var(--teal-hi));opacity:.28}
+.bar.has-vote .bar-a,.bar.has-vote .bar-b{opacity:1}
+.bar.has-vote [data-empty]{opacity:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:9px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.legend i{width:9px;height:9px;border-radius:99px;flex:none}
+.legend .lg-a i{background:var(--gold)}
+.legend .lg-b i{background:var(--teal)}
+.legend b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ── 두 편의 스크린 ── */
+.films{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.film{
+  position:relative;min-width:0;
+  border-radius:24px;padding:12px 12px 20px;
+  background:linear-gradient(180deg, rgba(21,41,64,.86) 0%, rgba(13,27,45,.92) 100%);
+  border:1px solid var(--card-line);
+  box-shadow:0 26px 50px -34px rgba(0,0,0,.95);
+  transition:border-color .3s ease, box-shadow .3s ease;
+}
+.film.is-picked{
+  border-color:var(--gold-line);
+  box-shadow:0 26px 50px -34px rgba(0,0,0,.95), 0 0 46px -24px rgba(232,184,90,.55);
+}
+.film[data-film="b"].is-picked{
+  border-color:var(--teal-line);
+  box-shadow:0 26px 50px -34px rgba(0,0,0,.95), 0 0 46px -24px rgba(79,184,179,.55);
+}
+
+.screen{position:relative;border-radius:15px;overflow:hidden;background:#050a12;
+  box-shadow:0 0 0 1px rgba(232,184,90,.18), 0 14px 30px -18px rgba(0,0,0,.95)}
+.screen video{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;background:#050a12;
+  border-radius:15px;object-fit:cover;
+}
+
+/* 금빛 원픽 도장 */
+.stamp{
+  position:absolute;top:12px;right:12px;width:86px;height:86px;border-radius:50%;
+  display:grid;place-content:center;text-align:center;gap:1px;
+  color:var(--gold-hi);
+  border:3px double var(--gold-hi);
+  background:rgba(9,19,32,.62);
+  box-shadow:0 0 0 3px rgba(9,19,32,.35), 0 0 22px rgba(232,184,90,.45);
+  transform:rotate(-13deg) scale(1);opacity:0;pointer-events:none;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+.stamp b{font-family:var(--display);font-size:23px;line-height:1;letter-spacing:.06em;font-weight:900}
+.stamp small{font-size:9.5px;letter-spacing:.08em;font-weight:700;color:var(--gold)}
+.stamp.on{animation:slam .5s cubic-bezier(.2,1.5,.4,1) forwards}
+.stamp.on.again{animation:slam .5s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes slam{
+  0%{opacity:0;transform:rotate(-24deg) scale(2.3)}
+  55%{opacity:1;transform:rotate(-11deg) scale(.92)}
+  75%{transform:rotate(-14deg) scale(1.06)}
+  100%{opacity:1;transform:rotate(-13deg) scale(1)}
+}
+@media (prefers-reduced-motion: reduce){
+  .stamp.on{animation:none;opacity:1;transform:rotate(-13deg) scale(1)}
+  .bar i{transition:none}
+}
+
+.film-body{padding:16px 6px 0}
+.film-meta{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.03em;color:var(--gold)}
+.film[data-film="b"] .film-meta{color:var(--teal)}
+.film-title{
+  margin:0;font-family:var(--display);font-weight:800;
+  font-size:clamp(22px,5.4vw,28px);line-height:1.28;color:#fbf3e2;
+}
+.film-desc{margin:9px 0 0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+
+/* 원픽 버튼 — 티켓 도장 버튼 */
+.pick{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:54px;margin-top:16px;padding:12px 16px;
+  border:0;border-radius:16px;cursor:pointer;
+  font-size:16.5px;font-weight:800;letter-spacing:-.01em;
+  color:#1d1505;
+  background:linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+  box-shadow:0 10px 24px -12px rgba(232,184,90,.65), inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .12s ease, box-shadow .2s ease, filter .2s ease;
+}
+.pick:active{transform:translateY(1px) scale(.99)}
+.pick[aria-pressed="true"]{
+  background:linear-gradient(180deg, rgba(232,184,90,.22), rgba(232,184,90,.12));
+  color:var(--gold-hi);
+  box-shadow:inset 0 0 0 2px var(--gold), 0 0 26px -12px rgba(232,184,90,.6);
+}
+.pick:focus-visible,.star:focus-visible,.tag:focus-visible,.note:focus-visible{
+  outline:2px solid var(--teal-hi);outline-offset:3px;
+}
+
+/* 별점·태그·감상평 */
+.react{margin-top:18px;padding-top:16px;border-top:1px solid rgba(214,232,248,.1);display:grid;gap:16px}
+.field-label{display:block;font-size:13.5px;font-weight:800;color:var(--ink-2);letter-spacing:.02em}
+.field-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.field-value{font-size:13px;color:var(--ink-3)}
+.field-value.on{color:var(--gold-hi);font-weight:700}
+.film[data-film="b"] .field-value.on{color:var(--teal-hi)}
+
+.stars{display:flex;gap:2px;margin:6px -6px 0}
+.star{
+  width:46px;height:46px;border:0;border-radius:12px;background:transparent;cursor:pointer;
+  font-size:29px;line-height:1;color:rgba(214,232,248,.24);
+  display:grid;place-items:center;
+  transition:transform .12s ease, color .15s ease, text-shadow .15s ease;
+}
+.star:active{transform:scale(.92)}
+.star.lit{color:var(--gold);text-shadow:0 0 14px rgba(232,184,90,.5)}
+.film[data-film="b"] .star.lit{color:var(--teal-hi);text-shadow:0 0 14px rgba(79,184,179,.55)}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag{
+  min-height:44px;padding:8px 15px;border-radius:99px;cursor:pointer;
+  border:1px solid rgba(214,232,248,.22);
+  background:rgba(214,232,248,.05);
+  color:var(--ink-2);font-size:14px;font-weight:600;letter-spacing:-.01em;
+  transition:background .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
+}
+.tag:active{transform:scale(.97)}
+.tag[aria-pressed="true"]{
+  border-color:var(--gold-line);background:var(--gold-soft);color:var(--gold-hi);font-weight:700;
+}
+.film[data-film="b"] .tag[aria-pressed="true"]{
+  border-color:var(--teal-line);background:var(--teal-soft);color:var(--teal-hi);
+}
+
+.note{
+  display:block;width:100%;margin-top:8px;padding:12px 14px;
+  min-height:70px;resize:vertical;
+  border-radius:14px;border:1px solid rgba(214,232,248,.2);
+  background:rgba(8,16,27,.55);color:var(--ink);
+  font-family:inherit;font-size:15px;line-height:1.55;
+  caret-color:var(--gold);
+}
+.note::placeholder{color:#7e93a8}
+.note:focus{border-color:var(--gold-line);background:rgba(8,16,27,.78)}
+
+/* ── 바닥글 ── */
+.foot{
+  margin:26px auto 0;padding:0 8px;text-align:center;
+  font-size:12.5px;line-height:1.7;color:var(--ink-3);
+}
+.foot .guide{
+  display:inline-block;margin-bottom:6px;padding:7px 14px;border-radius:99px;
+  background:rgba(214,232,248,.06);border:1px solid rgba(214,232,248,.12);
+  color:var(--ink-2);font-size:12.5px;
+}
+.foot .sign{color:var(--gold);font-weight:700;letter-spacing:.02em}
+
+/* ── 와이드(태블릿·PC 보기 링크): 두 편을 나란히 ── */
+@media (min-width: 860px){
+  .wrap{padding:30px 28px calc(56px + env(safe-area-inset-bottom))}
+  .marquee{padding:18px 6px 22px}
+  .tally{
+    position:static;left:auto;right:auto;bottom:auto;
+    max-width:760px;margin:0 auto 26px;padding:14px 20px;border-radius:20px;border-bottom:1px solid var(--card-line);
+    box-shadow:0 18px 40px -20px rgba(0,0,0,.95), 0 0 0 1px rgba(8,16,27,.6);
+  }
+  .films{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+  .film{padding:14px 14px 22px}
+  .film-body{padding:18px 8px 0}
+}
+@media (max-width: 359px){
+  .star{width:42px;height:42px;font-size:26px}
+  .stamp{width:74px;height:74px}
+  .stamp b{font-size:20px}
+}
+
+/* ── 일반 웹(카톡·크롬·사파리) 공개용: 전시관으로 돌아가는 길 ── */
+.topbar{display:flex;justify-content:center;padding:2px 0 0}
+.back{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:99px;
+  border:1px solid rgba(214,232,248,.16);background:rgba(214,232,248,.05);
+  color:var(--ink-2);font-size:12.5px;font-weight:600;text-decoration:none;
+  transition:border-color .18s ease,color .18s ease,background .18s ease;
+}
+.back:hover,.back:focus-visible{border-color:var(--gold-line);color:var(--gold-hi);background:var(--gold-soft)}
+.foot .more{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  margin:14px 0 10px;min-height:46px;padding:11px 22px;border-radius:99px;
+  border:1px solid var(--gold-line);background:var(--gold-soft);
+  color:var(--gold-hi);font-size:14.5px;font-weight:800;text-decoration:none;
+  transition:background .18s ease,border-color .18s ease,transform .12s ease;
+}
+.foot .more:hover,.foot .more:focus-visible{background:rgba(232,184,90,.26);border-color:var(--gold-hi)}
+.foot .more:active{transform:scale(.98)}
+.back:focus-visible,.more:focus-visible{outline:2px solid var(--teal-hi);outline-offset:3px}
+.noscript{
+  margin:20px auto 0;max-width:520px;padding:14px 18px;border-radius:14px;
+  border:1px solid var(--gold-line);background:var(--gold-soft);
+  color:var(--gold-hi);font-size:14px;text-align:center;line-height:1.6;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topbar" aria-label="전시관 링크">
+    <a class="back" href="https://a01043053140-ui.github.io/her-vivre-savie/">← Her 비브르 사비 전시관</a>
+  </nav>
+
+  <header class="marquee">
+    <p class="eyebrow">통영 홍보영상 시사회</p>
+    <h1>두 편의 통영,<br><em>한 밤</em>의 상영</h1>
+    <p class="lede">62초와 61초. 바다 앞 스크린에 걸린 두 편을 나란히 보고, 마음에 닿은 편에 도장을 찍어 주세요.<span class="dot">·</span>별점과 공감 포인트도 한 줄씩.</p>
+  </header>
+
+  <section class="tally" aria-label="득표 현황">
+    <div class="tally-head">
+      <h2>지금 이 화면의 득표</h2>
+      <span class="tally-state" id="tallyState">아직 도장 전</span>
+    </div>
+    <div class="bar" id="bar" role="img" aria-label="두 편 득표 비교 막대">
+      <i class="bar-a" id="barA"></i><i class="bar-b" id="barB"></i>
+    </div>
+    <div class="legend">
+      <span class="lg-a"><i></i>〈투나잇 통영〉 <b id="cntA">0표</b></span>
+      <span class="lg-b"><i></i>〈두 화가, 다시 통영에 오다〉 <b id="cntB">0표</b></span>
+    </div>
+  </section>
+
+  <main class="films">
+
+    <!-- 작품 A -->
+    <article class="film" data-film="a" id="filmA">
+      <div class="screen">
+        <video controls playsinline preload="metadata" poster="premiere/poster_a.jpg" data-film="a" aria-label="〈투나잇 통영〉 홍보영상">
+        </video>
+        <div class="stamp" id="stampA" aria-hidden="true"><b>원픽</b><small>통영 시사회</small></div>
+      </div>
+      <div class="film-body">
+        <p class="film-meta">작품 A · 62초 · 1박 2일 체류형</p>
+        <h2 class="film-title">〈투나잇 통영〉</h2>
+        <p class="film-desc">통영 마스코트 동백이와 함께하는 하루. 따뜻한 굴국밥 한 술, 불꽃 별빛투어의 야경까지 담은 “1박 2일 체류형” 여행 홍보영상입니다.</p>
+
+        <button class="pick" type="button" data-pick="a" aria-pressed="false">🏆 내 원픽 고르기</button>
+
+        <div class="react">
+          <div class="field">
+            <div class="field-head">
+              <span class="field-label" id="rateLabelA">별점</span>
+              <span class="field-value" id="rateValA">눌러서 매겨 주세요</span>
+            </div>
+            <div class="stars" role="group" aria-labelledby="rateLabelA">
+              <button class="star" type="button" data-star="1" aria-label="별점 1점" aria-pressed="false">★</button>
+              <button class="star" type="button" data-star="2" aria-label="별점 2점" aria-pressed="false">★</button>
+              <button class="star" type="button" data-star="3" aria-label="별점 3점" aria-pressed="false">★</button>
+              <button class="star" type="button" data-star="4" aria-label="별점 4점" aria-pressed="false">★</button>
+              <button class="star" type="button" data-star="5" aria-label="별점 5점" aria-pressed="false">★</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="tagLabelA">공감 포인트</span>
+            <div class="tags" role="group" aria-labelledby="tagLabelA">
+              <button class="tag" type="button" data-tag="스토리가 좋아요" aria-pressed="false">스토리가 좋아요</button>
+              <button class="tag" type="button" data-tag="당장 가고 싶어요" aria-pressed="false">당장 가고 싶어요</button>
+              <button class="tag" type="button" data-tag="영상미가 멋져요" aria-pressed="false">영상미가 멋져요</button>
+              <button class="tag" type="button" data-tag="음악이 여운 남아요" aria-pressed="false">음악이 여운 남아요</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="noteA">한 줄 감상평</label>
+            <textarea class="note" id="noteA" rows="2" maxlength="200" placeholder="어느 장면이 마음에 남았나요?"></textarea>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 작품 B -->
+    <article class="film" data-film="b" id="filmB">
+      <div class="screen">
+        <video controls playsinline preload="metadata" poster="premiere/poster_b.jpg" data-film="b" aria-label="〈두 화가, 다시 통영에 오다〉 홍보영상">
+        </video>
+        <div class="stamp" id="stampB" aria-hidden="true"><b>원픽</b><small>통영 시사회</small></div>
+      </div>
+      <div class="film-body">
+        <p class="film-meta">작품 B · 61초 · 감성 서사</p>
+        <h2 class="film-title">〈두 화가, 다시 통영에 오다〉</h2>
+        <p class="film-desc">1953년 이중섭·전혁림 두 화백이 시공간을 넘어 오늘의 세병관·디피랑·통영대교를 거닐다, 야외 큰 이젤 앞에서 그림을 완성하는 감성 서사 홍보영상입니다.</p>
+
+        <button class="pick" type="button" data-pick="b" aria-pressed="false">🏆 내 원픽 고르기</button>
+
+        <div class="react">
+          <div class="field">
+            <div class="field-head">
+              <span class="field-label" id="rateLabelB">별점</span>
+              <span class="field-value" id="rateValB">눌러서 매겨 주세요</span>
+            </div>
+            <div class="stars" role="group" aria-labelledby="rateLabelB">
+              <button class="star" type="button" data-star="1" aria-label="별점 1점" aria-pressed="false">★</button>
+              <button class="star" type="button" data-star="2" aria-label="별점 2점" aria-pressed="false">★</button>
+              <button class="star" type="button" data-star="3" aria-label="별점 3점" aria-pressed="false">★</button>
+              <button class="star" type="button" data-star="4" aria-label="별점 4점" aria-pressed="false">★</button>
+              <button class="star" type="button" data-star="5" aria-label="별점 5점" aria-pressed="false">★</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="tagLabelB">공감 포인트</span>
+            <div class="tags" role="group" aria-labelledby="tagLabelB">
+              <button class="tag" type="button" data-tag="스토리가 좋아요" aria-pressed="false">스토리가 좋아요</button>
+              <button class="tag" type="button" data-tag="당장 가고 싶어요" aria-pressed="false">당장 가고 싶어요</button>
+              <button class="tag" type="button" data-tag="영상미가 멋져요" aria-pressed="false">영상미가 멋져요</button>
+              <button class="tag" type="button" data-tag="음악이 여운 남아요" aria-pressed="false">음악이 여운 남아요</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="noteB">한 줄 감상평</label>
+            <textarea class="note" id="noteB" rows="2" maxlength="200" placeholder="어느 장면이 마음에 남았나요?"></textarea>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="foot">
+    <span class="guide">통영 홍보영상 시사회 · 마음에 닿은 편을 눌러 보세요</span><br>
+    누른 도장·별점·공감 포인트는 이 기기 브라우저에만 남고, 다른 사람에게는 보이지 않아요.<br>
+    <a class="more" href="https://a01043053140-ui.github.io/her-vivre-savie/">Her 비브르 사비 전시관으로 가기 →</a><br>
+    <span class="sign">Her 비브르 사비 · 151호 제시 언니</span>
+  </footer>
+
+  <noscript><p class="noscript">영상 재생과 원픽 도장·별점·공감 포인트는 자바스크립트를 켜야 동작해요. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+
+</div>
+
+<script src="premiere/film-a-1.js"></script>
+<script src="premiere/film-a-2.js"></script>
+<script src="premiere/film-b-1.js"></script>
+<script src="premiere/film-b-2.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var KEYS = {
+    pick: "premiere_pick",
+    rate: { a: "premiere_rate_a", b: "premiere_rate_b" },
+    tags: { a: "premiere_tags_a", b: "premiere_tags_b" },
+    note: { a: "premiere_note_a", b: "premiere_note_b" }
+  };
+  var RATE_WORD = { 1: "아쉬워요", 2: "그저 그래요", 3: "괜찮아요", 4: "좋아요", 5: "최고예요!" };
+
+  var state = { pick: "", rate: { a: 0, b: 0 }, tags: { a: [], b: [] }, note: { a: "", b: "" } };
+
+  function load(k){
+    try { return window.localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function save(k, v){
+    try { window.localStorage.setItem(k, v); } catch (e) { /* 보기 전용 링크에서는 저장하지 않는다 */ }
+  }
+  function parseTags(raw){
+    if (!raw) return [];
+    try {
+      var arr = JSON.parse(raw);
+      if (Array.isArray(arr)) return arr.filter(function(x){ return typeof x === "string"; });
+    } catch (e) {}
+    return String(raw).split("|").map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+
+  // 저장된 값 읽기 (초기 로드에는 아무것도 쓰지 않는다)
+  var p = load(KEYS.pick);
+  if (p === "a" || p === "b") state.pick = p;
+  ["a", "b"].forEach(function(f){
+    var r = parseInt(load(KEYS.rate[f]), 10);
+    if (r >= 1 && r <= 5) state.rate[f] = r;
+    state.tags[f] = parseTags(load(KEYS.tags[f]));
+    state.note[f] = load(KEYS.note[f]) || "";
+  });
+
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  var filmA = $("#filmA"), filmB = $("#filmB");
+  var films = { a: filmA, b: filmB };
+  var stamp = { a: $("#stampA"), b: $("#stampB") };
+  var bar = $("#bar"), barA = $("#barA"), barB = $("#barB");
+  var tallyState = $("#tallyState"), cntA = $("#cntA"), cntB = $("#cntB");
+
+  function paintFilm(f){
+    var root = films[f];
+    $all(".star", root).forEach(function(btn){
+      var n = parseInt(btn.getAttribute("data-star"), 10);
+      var lit = state.rate[f] > 0 && n <= state.rate[f];
+      btn.classList.toggle("lit", lit);
+      btn.setAttribute("aria-pressed", lit ? "true" : "false");
+    });
+    var val = $("#rateVal" + f.toUpperCase());
+    if (state.rate[f] > 0){
+      val.textContent = state.rate[f] + "점 · " + RATE_WORD[state.rate[f]];
+      val.classList.add("on");
+    } else {
+      val.textContent = "눌러서 매겨 주세요";
+      val.classList.remove("on");
+    }
+    $all(".tag", root).forEach(function(btn){
+      var on = state.tags[f].indexOf(btn.getAttribute("data-tag")) !== -1;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var pickBtn = $(".pick", root);
+    var picked = state.pick === f;
+    root.classList.toggle("is-picked", picked);
+    pickBtn.setAttribute("aria-pressed", picked ? "true" : "false");
+    pickBtn.textContent = picked ? "🏆 내 원픽! · 다시 누르면 풀려요" : "🏆 내 원픽 고르기";
+  }
+
+  function paintTally(){
+    var a = state.pick === "a" ? 1 : 0;
+    var b = state.pick === "b" ? 1 : 0;
+    var total = a + b;
+    bar.classList.toggle("has-vote", total > 0);
+    if (total === 0){
+      barA.style.width = "50%"; barB.style.width = "50%";
+      barA.style.opacity = ""; barB.style.opacity = "";
+      tallyState.textContent = "아직 도장 전";
+    } else {
+      var pa = Math.round(a / total * 100);
+      barA.style.width = pa + "%"; barB.style.width = (100 - pa) + "%";
+      barA.style.opacity = a ? "1" : "0"; barB.style.opacity = b ? "1" : "0";
+      tallyState.innerHTML = "";
+      tallyState.appendChild(document.createTextNode("원픽 완료 "));
+      var who = document.createElement("b");
+      who.textContent = total + "표";
+      tallyState.appendChild(who);
+    }
+    cntA.textContent = a + "표";
+    cntB.textContent = b + "표";
+    bar.setAttribute("aria-label", "〈투나잇 통영〉 " + a + "표, 〈두 화가, 다시 통영에 오다〉 " + b + "표");
+  }
+
+  function paintStamps(replay){
+    ["a", "b"].forEach(function(f){
+      var on = state.pick === f;
+      var el = stamp[f];
+      el.classList.toggle("on", on);
+      if (on && replay === f){
+        el.classList.remove("on");
+        void el.offsetWidth; // 애니메이션 다시 재생
+        el.classList.add("on");
+      }
+    });
+  }
+
+  function paint(replay){
+    paintFilm("a"); paintFilm("b");
+    paintTally();
+    paintStamps(replay);
+  }
+
+  // 영상 붙이기 — base64 조각을 Blob으로 만들어 <video>에 물린다 (네트워크 없이 재생)
+  function attachFilm(f){
+    var v = films[f].querySelector("video");
+    var parts = (window.__filmParts || {})[f];
+    if (!v || !parts || !parts.length) return;
+    try {
+      var bin = atob(parts.join(""));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      v.src = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
+      v.load();
+    } catch (e) { /* 영상이 붙지 않아도 포스터와 시사회 기능은 그대로 */ }
+  }
+  attachFilm("a");
+  attachFilm("b");
+
+  // 초기 반영
+  paint();
+  ["a", "b"].forEach(function(f){
+    var ta = $("#note" + f.toUpperCase());
+    ta.value = state.note[f];
+  });
+
+  // 원픽 투표
+  $all(".pick").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = btn.getAttribute("data-pick");
+      var next = state.pick === f ? "" : f;
+      state.pick = next;
+      save(KEYS.pick, next);
+      paint(next || null);
+      if (next && navigator.vibrate){ try { navigator.vibrate(18); } catch (e) {} }
+    });
+  });
+
+  // 별점
+  $all(".film").forEach(function(card){
+    var f = card.getAttribute("data-film");
+    $all(".star", card).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var n = parseInt(btn.getAttribute("data-star"), 10);
+        state.rate[f] = state.rate[f] === n ? 0 : n;
+        save(KEYS.rate[f], state.rate[f] ? String(state.rate[f]) : "");
+        paintFilm(f);
+      });
+    });
+    // 공감 포인트 태그
+    $all(".tag", card).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var tag = btn.getAttribute("data-tag");
+        var i = state.tags[f].indexOf(tag);
+        if (i === -1) state.tags[f].push(tag); else state.tags[f].splice(i, 1);
+        save(KEYS.tags[f], JSON.stringify(state.tags[f]));
+        paintFilm(f);
+      });
+    });
+  });
+
+  // 한 줄 감상평 — 입력할 때만 저장
+  [
+    { f: "a", el: $("#noteA") },
+    { f: "b", el: $("#noteB") }
+  ].forEach(function(item){
+    var timer = null;
+    item.el.addEventListener("input", function(){
+      state.note[item.f] = item.el.value;
+      clearTimeout(timer);
+      timer = setTimeout(function(){ save(KEYS.note[item.f], item.el.value); }, 250);
+    });
+    item.el.addEventListener("change", function(){
+      state.note[item.f] = item.el.value;
+      save(KEYS.note[item.f], item.el.value);
+    });
+  });
+})();
+</script>
+</body>
+</html>
