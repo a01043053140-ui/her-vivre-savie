@@ -579,6 +579,7 @@ h2{
 .film-card::before{content:"";position:absolute;inset:11px;border:1px solid rgba(197,160,89,.24);border-radius:3px;pointer-events:none}
 .film-frame{position:relative;z-index:1;border-radius:12px;overflow:hidden;background:#080C14}
 .film-frame video{display:block;width:100%;height:auto;max-height:74vh;border-radius:12px;background:#080C14}
+.film-frame.is-portrait{max-width:min(540px,100%);margin:0 auto}
 .film-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:16px;font-size:11px;letter-spacing:.1em;color:rgba(227,203,150,.84)}
 .film-meta span{padding:5px 11px;border:1px solid rgba(227,203,150,.32);border-radius:999px}
 .film-note{position:relative;z-index:1;margin-top:14px;font-size:13.5px;line-height:1.95;color:rgba(237,228,211,.78);max-width:64ch}
@@ -1483,8 +1484,26 @@ h2{
     <div class="sec-head reveal">
       <p class="eyebrow">Special Film</p>
       <h2>영상으로 만나는 시화집</h2>
-      <p class="lede">그림에세이 『바람이 머무는 자리에서』의 3D 책 넘김 영상과, 병실에서 함께 지낸 사람들의 사진과 시를 모은 〈슬기로운 간병생활 714호〉 시화집 영상을 이 자리에 올립니다.</p>
+      <p class="lede">2026년 크리스마스 이브를 맞아 수채화로 빚은 크리스마스 카드 영상을 맨 앞에 올립니다. 이어서 그림에세이 『바람이 머무는 자리에서』의 3D 책 넘김 영상과, 병실에서 함께 지낸 사람들의 사진과 시를 모은 〈슬기로운 간병생활 714호〉 시화집 영상이 함께 흐릅니다.</p>
     </div>
+
+    <article class="film-card reveal" id="xmasCard2026">
+      <h3 class="film-title">2026 크리스마스 이브 카드 <small>Merry Christmas · 수채화 카드 영상</small></h3>
+      <div class="film-frame is-portrait">
+        <video id="xmasCardVideo" controls playsinline preload="metadata" poster="art/christmas-eve-card-2026-poster.jpg" style="width:100%; border-radius:12px;" aria-label="2026 크리스마스 이브 카드 영상">
+          <source src="video/christmas-eve-card-2026.mp4" type="video/mp4">
+          브라우저가 동영상 재생을 지원하지 않습니다. <a href="video/christmas-eve-card-2026.mp4">영상 파일 바로 열기</a>
+        </video>
+      </div>
+      <div class="film-meta">
+        <span>크리스마스 이브 카드</span><span>17초</span><span>일본어 낭송 · 잔잔한 크리스마스 왈츠</span><span>그림 · Her 비브르 사비</span>
+      </div>
+      <p class="film-note">눈 내리는 항구 마을과 트리, 손편지를 든 소녀를 수채화 한 장에 담은 2026년 크리스마스 이브 카드 영상입니다. 「メリークリスマス」로 시작하는 세 문장의 일본어 인사를 차분한 여성 목소리가 천천히 읽어 내려가고, 오르골 같은 왈츠 선율과 내리는 눈, 반짝이는 등불이 17초 동안 함께 흐릅니다. 멀리 있는 지인에게 크리스마스 인사를 전할 때 아래 버튼으로 영상 파일을 그대로 보내 보세요.</p>
+      <div class="film-actions">
+        <a class="film-btn" href="video/christmas-eve-card-2026.mp4" target="_blank" rel="noopener">🎄 영상 파일 따로 보기</a>
+        <a class="film-btn-sub" href="art/christmas-eve-card-2026-poster.jpg" target="_blank" rel="noopener">수채화 포스터만 보기</a>
+      </div>
+    </article>
 
     <article class="film-card reveal" id="baramFilm">
       <h3 class="film-title">『바람이 머무는 자리에서』 <small>3D 책 넘김 시화집 영상</small></h3>
