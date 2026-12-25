@@ -78,6 +78,41 @@ h2{
 }
 .linkbtn:hover{color:var(--navy);border-color:var(--navy)}
 
+/* ── 인스타그램 팔로우 배너 (2026-12-25 — 인스타 앱으로 바로 열리는 링크) ── */
+.insta-banner{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;text-decoration:none;color:inherit;
+  border:1px solid var(--line-gold);background:linear-gradient(135deg,rgba(255,253,249,.94),rgba(244,236,222,.9));
+  box-shadow:0 18px 40px -30px rgba(27,38,59,.45);transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .3s,border-color .3s,background .3s}
+.insta-banner:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 22px 44px -28px rgba(197,160,89,.8)}
+.insta-banner .ib-ic{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#241505;
+  background:linear-gradient(135deg,#FFE1A6,#F0B45E 52%,#DE9040);box-shadow:0 10px 20px -12px rgba(197,160,89,.95)}
+.insta-banner .ib-ic svg{width:22px;height:22px;display:block}
+.insta-banner .ib-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.insta-banner .ib-tx b{font-family:var(--serif);font-weight:600;font-size:15.5px;line-height:1.45;color:var(--navy);letter-spacing:.005em}
+.insta-banner .ib-tx span{font-size:12px;line-height:1.6;color:var(--muted);letter-spacing:.02em}
+.insta-banner .ib-tx span em{font-style:normal;color:var(--gold-d);font-weight:700}
+.insta-banner .ib-go{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 18px;border-radius:999px;white-space:nowrap;
+  font-size:12.5px;font-weight:700;letter-spacing:.05em;color:var(--ivory);background:var(--navy);transition:background .3s,color .3s}
+.insta-banner:hover .ib-go{background:var(--gold-d);color:#fff}
+.insta-banner.ib-hero{margin-top:26px;max-width:540px;text-align:left;text-shadow:none;
+  border-color:rgba(227,203,150,.46);background:rgba(11,21,30,.52);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);box-shadow:0 26px 50px -32px rgba(0,0,0,.9)}
+.insta-banner.ib-hero:hover{background:rgba(11,21,30,.66);border-color:rgba(243,223,182,.8)}
+.ib-hero .ib-tx b{color:#FFF3DC}
+.ib-hero .ib-tx span{color:rgba(255,246,230,.82)}
+.ib-hero .ib-tx span em{color:var(--gold-l)}
+.ib-hero .ib-go{background:linear-gradient(135deg,#FFE1A6,#F0B45E 52%,#DE9040);color:#241505}
+.insta-banner.ib-mp{margin-top:clamp(28px,4vw,44px)}
+@media(min-width:901px){
+  .insta-banner.ib-hero{margin-top:22px;padding:12px 16px}
+  .hero-instafollow .scroll-cue{display:none}
+}
+@media(max-width:560px){
+  .insta-banner{flex-wrap:wrap;gap:10px 12px;padding:13px 14px}
+  .insta-banner .ib-tx{flex-basis:calc(100% - 58px)}
+  .insta-banner .ib-tx b{font-size:14.5px}
+  .insta-banner .ib-go{width:100%;justify-content:center;height:40px}
+  .insta-banner.ib-hero{margin-left:auto;margin-right:auto}
+}
+
 /* ── 헤더 ───────────────────────────────── */
 .hdr{position:fixed;top:0;left:0;right:0;z-index:70;padding:16px 0;transition:padding .45s,background .45s,box-shadow .45s}
 .hdr.solid{padding:9px 0;background:rgba(250,247,242,.93);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 1px 0 rgba(27,38,59,.09)}
@@ -837,7 +872,7 @@ h2{
 </div>
 
 <!-- ── 히어로 (2026 크리스마스 시즌) ── -->
-<section class="hero" id="home">
+<section class="hero hero-instafollow" id="home">
   <div class="hero-in">
     <p class="hero-season">Merry Christmas · 2026</p>
     <p class="hero-eyebrow">Art · Books · Boutique<span class="sm-hide"> — since Tongyeong</span></p>
@@ -852,6 +887,14 @@ h2{
     <div class="hero-meta">
       <span>그림 21점</span><i></i><span>그림에세이</span><i></i><span>감성 카드</span><i></i><span>부티크</span>
     </div>
+    <a class="insta-banner ib-hero" href="https://www.instagram.com/jeong_yeonsoon0813/" target="_blank" rel="noopener" aria-label="인스타그램 @jeong_yeonsoon0813 팔로우하기 (새 창)">
+      <span class="ib-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+      <span class="ib-tx">
+        <b>오늘의 명화 · 일본어 쇼츠 · 새해 3D 카드</b>
+        <span><em>인스타 @jeong_yeonsoon0813</em> 에서 제일 먼저 만나보세요 ✨</span>
+      </span>
+      <span class="ib-go">인스타그램 팔로우하기 →</span>
+    </a>
   </div>
   <div class="hero-art">
     <img src="art/christmas-eve-hero-2026.jpg" srcset="art/christmas-eve-hero-2026-720.jpg 720w, art/christmas-eve-hero-2026.jpg 1408w" sizes="(max-width:900px) 430px, 688px" width="1408" height="1760" fetchpriority="high" decoding="async" alt="눈 내리는 항구 마을에서 크리스마스 카드를 들고 미소 짓는 소녀와 트리, 선물을 담은 수채화. メリークリスマス">
@@ -1243,6 +1286,17 @@ h2{
       </div>
       <div class="mp-arc-grid" id="mpPastGrid"></div>
     </div>
+  </div>
+
+  <div class="wrap">
+    <a class="insta-banner ib-mp" href="https://www.instagram.com/jeong_yeonsoon0813/" target="_blank" rel="noopener" aria-label="인스타그램 @jeong_yeonsoon0813 팔로우하기 (새 창)">
+      <span class="ib-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+      <span class="ib-tx">
+        <b>오늘의 명화 · 일본어 쇼츠 · 새해 3D 카드</b>
+        <span><em>인스타 @jeong_yeonsoon0813</em> 에서 제일 먼저 만나보세요 ✨</span>
+      </span>
+      <span class="ib-go">인스타그램 팔로우하기 →</span>
+    </a>
   </div>
 </section>
 

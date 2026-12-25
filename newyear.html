@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070f">
+<title>2027 새해 첫빛 🌅 통영 바다 3D 새해 카드 | Her 비브르 사비</title>
+<meta name="description" content="통영 밤바다 위로 떠오르는 2027 붉은·황금빛 해돋이. 황금 별을 누르면 새해 덕담 카드가 열려요. 내 이름을 넣어 새해 첫빛을 보내 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Her 비브르 사비">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 새해 첫빛이 도착했어요 🌅 | 통영 바다 3D 새해 카드">
+<meta property="og:description" content="황금 별을 누르면 통영 밤바다 위로 2027 해돋이가 열려요. 내 이름을 넣어 1초 만에 나만의 새해 첫빛 링크를 만들어 보세요.">
+<meta property="og:url" content="https://a01043053140-ui.github.io/her-vivre-savie/newyear.html">
+<meta property="og:image" content="https://a01043053140-ui.github.io/her-vivre-savie/newyear/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   2027 새해 첫빛 — 통영 밤바다 3D 해돋이 카드 (2026-12-25)
+
+   own-look: 밤바다 위로 붉고 황금빛 해가 떠오르고, 그 자리에 떠 있던
+   '황금 별'을 누르면 별이 터지며 해돋이가 열리고 2027 덕담 카드가 열린다.
+   색: 밤하늘 #05070f → 수평선 자주빛 → 붉은·황금 해돋이. 글꼴: Gowun Batang(본문)·Hahmlet(2027)·Noto Sans KR(UI).
+   광고 없음. 3D는 Three.js(CDN) ShaderMaterial — 하늘·바다·해·별·금가루·터지는 빛.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --ink:#FFF4DE; --ink-2:rgba(255,240,214,.80); --ink-3:rgba(255,240,214,.56);
+  --gold:#F3C77A; --gold-hi:#FFE1A6; --gold-deep:#D99A45;
+  --serif:"Gowun Batang","Noto Serif CJK KR","Noto Serif KR",serif;
+  --sans:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#05070f;color:var(--ink);font-family:var(--sans);letter-spacing:-.01em;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0;word-break:keep-all}
+.bgfall{position:fixed;inset:0;z-index:0;background:
+  radial-gradient(120% 60% at 50% 52%, #3a1d28 0%, #12142c 40%, #05070f 78%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:manipulation}
+
+/* 화면 플래시(별 터질 때) */
+#flash{position:fixed;inset:0;z-index:12;pointer-events:none;opacity:0;
+  background:radial-gradient(38% 30% at 50% 32%, #FFF6DC 0%, rgba(255,196,110,.75) 34%, rgba(255,150,70,0) 72%)}
+
+/* ── 상단 문구 ─────────────────────────── */
+.top{position:fixed;left:0;right:0;top:0;z-index:20;padding:calc(18px + env(safe-area-inset-top)) 20px 30px;text-align:center;pointer-events:none;
+  background:linear-gradient(180deg, rgba(4,7,16,.78) 0%, rgba(4,7,16,.42) 55%, rgba(4,7,16,0) 100%)}
+.top-eyebrow{margin:0;font-size:10px;font-weight:700;letter-spacing:.32em;color:rgba(243,223,182,.82)}
+.top-msg{margin:8px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(18px,4.9vw,22px);line-height:1.5;color:#FFF6E4;
+  text-shadow:0 2px 18px rgba(3,6,16,.9),0 1px 2px rgba(3,6,16,.9)}
+.top-msg b{color:#FFD98A;font-weight:700}
+
+/* ── 황금 별 터치 영역 + 안내 ───────────── */
+.star-hit{position:fixed;left:50%;top:32%;width:128px;height:128px;transform:translate(-50%,-50%);z-index:16;border:0;border-radius:50%;background:transparent;cursor:pointer;padding:0}
+.star-hit:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
+.star-hint{position:fixed;left:50%;top:calc(32% + 68px);z-index:15;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;will-change:opacity,transform}
+.star-hint .pill{display:inline-flex;align-items:center;gap:6px;padding:7px 16px 8px;border-radius:999px;border:1px solid rgba(255,225,166,.55);
+  background:rgba(8,12,26,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#FFE9BC;white-space:nowrap;box-shadow:0 10px 28px -14px rgba(0,0,0,.9),0 0 22px rgba(255,190,100,.16)}
+.star-hint .arrow{font-size:11px;color:#FFD98A;line-height:1;animation:bob .9s ease-in-out infinite alternate;text-shadow:0 0 12px rgba(255,190,100,.8)}
+@keyframes bob{from{transform:translateY(0);opacity:.65}to{transform:translateY(-4px);opacity:1}}
+html.cap .star-hint .arrow,html.cap *{animation:none !important;transition:none !important}
+
+/* ── 하단 시트: 내 이름으로 만들기 + 크레딧 ── */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:13px 16px calc(10px + env(safe-area-inset-bottom));
+  border-radius:22px 22px 0 0;border-top:1px solid rgba(243,199,122,.30);
+  background:linear-gradient(180deg, rgba(8,12,26,.70) 0%, rgba(5,8,18,.94) 100%);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 -24px 60px -30px rgba(0,0,0,.95)}
+.make-label{display:block;margin:0;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--gold-hi)}
+.make-row{display:flex;gap:8px;margin-top:7px}
+.make-row input{flex:1 1 auto;min-width:0;height:42px;padding:0 14px;border-radius:12px;border:1px solid rgba(243,199,122,.40);
+  background:rgba(255,255,255,.07);color:var(--ink);font:inherit;font-size:14.5px;outline:none;transition:border-color .2s,box-shadow .2s}
+.make-row input::placeholder{color:rgba(255,240,214,.40)}
+.make-row input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(243,199,122,.18)}
+.make-row input.shake{animation:shake .32s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.make-btn{flex:0 0 auto;height:42px;padding:0 19px;border:0;border-radius:12px;cursor:pointer;font:inherit;font-size:14px;font-weight:800;color:#241505;
+  background:linear-gradient(135deg,#FFE6B0,#F3C77A 50%,#E2A452);box-shadow:0 10px 22px -12px rgba(243,199,122,.95)}
+.make-btn:active{transform:translateY(1px)}
+.make-note{margin:7px 0 0;font-size:11.3px;line-height:1.55;color:var(--ink-3)}
+.result{margin-top:9px;padding:9px 11px 10px;border-radius:14px;border:1px solid rgba(243,199,122,.36);background:rgba(243,199,122,.09)}
+.result[hidden]{display:none}
+.result-title{margin:0;font-size:13px;font-weight:800;color:var(--gold-hi)}
+.result-link{margin:5px 0 0;padding:6px 9px;border-radius:8px;background:rgba(3,6,16,.6);font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:10.2px;line-height:1.45;color:rgba(255,240,214,.88);word-break:break-all}
+.result-btns{display:flex;gap:8px;margin-top:8px}
+.rbtn{flex:1 1 0;height:36px;border-radius:10px;border:1px solid rgba(243,199,122,.48);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.rbtn-gold{border:0;background:linear-gradient(135deg,#FFE6B0,#F3C77A 50%,#E2A452);color:#241505}
+.result-guide{margin:7px 0 0;font-size:10.8px;line-height:1.55;color:var(--ink-2)}
+.credit{margin-top:10px;padding-top:8px;border-top:1px solid rgba(243,199,122,.18);text-align:center}
+.credit-line{display:block;font-size:9.5px;letter-spacing:.24em;color:rgba(255,240,214,.52);text-transform:uppercase}
+.credit-line b{color:var(--gold);letter-spacing:.14em;font-weight:700}
+.credit-btns{display:flex;flex-direction:column;gap:6px;margin-top:7px}
+.cbtn{display:flex;align-items:center;justify-content:center;height:36px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.01em;
+  color:var(--ink);border:1px solid rgba(243,199,122,.40);background:rgba(255,255,255,.045)}
+.cbtn-insta{border-color:transparent;color:#241405;background:linear-gradient(135deg,#FFD98F,#F0B45E 52%,#DE9040);box-shadow:0 10px 22px -14px rgba(240,180,94,.95)}
+
+/* ── 덕담 카드 모달 ─────────────────────── */
+.modal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:0 20px}
+.modal[hidden]{display:none}
+.modal-dim{position:absolute;inset:0;background:radial-gradient(95% 62% at 50% 26%, rgba(6,10,24,.05), rgba(3,6,16,.58));opacity:0}
+.card{position:relative;width:min(100%,332px);margin-top:11.5vh;padding:22px 22px 18px;text-align:center;border-radius:22px;
+  background:linear-gradient(165deg, rgba(40,26,46,.88), rgba(14,17,36,.93));
+  border:1px solid rgba(255,214,140,.60);
+  box-shadow:0 0 0 1px rgba(255,214,140,.10) inset,0 34px 80px -28px rgba(0,0,0,.95),0 0 64px rgba(255,150,60,.24);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);will-change:transform,opacity;opacity:0}
+.card-eyebrow{margin:0;font-size:9.5px;font-weight:700;letter-spacing:.30em;color:var(--gold)}
+.card-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:11px 0;color:var(--gold-hi);font-size:13px}
+.card-orn::before,.card-orn::after{content:"";height:1px;width:44px}
+.card-orn::before{background:linear-gradient(90deg,transparent,var(--gold))}
+.card-orn::after{background:linear-gradient(270deg,transparent,var(--gold))}
+.card-quote{margin:0;font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.82;color:#FFF6E4;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.card-from{margin:15px 0 0;font-size:12.5px;color:var(--ink-2)}
+.card-from b{color:var(--gold-hi)}
+.card-close{margin-top:15px;display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 26px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,214,140,.5);background:rgba(255,214,140,.10);color:var(--gold-hi);font:inherit;font-size:13px;font-weight:700}
+
+/* ── 토스트 ─────────────────────────────── */
+.toast{position:fixed;left:50%;bottom:calc(28% + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;max-width:86vw;padding:10px 18px;border-radius:999px;
+  background:rgba(10,14,28,.92);border:1px solid rgba(243,199,122,.5);color:#FFE9BC;font-size:12.5px;font-weight:700;text-align:center;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.9);opacity:0;pointer-events:none}
+@media(max-height:640px){
+  .top-msg{font-size:17px}
+  .sheet{padding-top:10px}
+  .credit-btns{gap:5px}
+  .cbtn{height:33px;font-size:11.5px}
+  .make-row input,.make-btn{height:39px}
+}
+@media(prefers-reduced-motion:reduce){.star-hint .arrow{animation:none}}
+</style>
+</head>
+<body>
+<div class="bgfall" aria-hidden="true"></div>
+<canvas id="gl" aria-label="통영 밤바다 위로 떠오르는 2027 해돋이 3D 장면"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<header class="top">
+  <p class="top-eyebrow">2027 · 정미년 새해 첫빛</p>
+  <h1 class="top-msg"><b id="fromName">Her 비브르 사비</b> 님이 <br>2027 새해 첫빛을 보냈어요 🌅</h1>
+</header>
+
+<button class="star-hit" id="starHit" type="button" aria-label="황금 별을 눌러 새해 덕담 카드 열기"></button>
+<div class="star-hint" id="starHint" aria-hidden="true">
+  <span class="pill">황금 별을 눌러 보세요 ✨</span>
+  <span class="arrow">▲</span>
+</div>
+
+<section class="sheet" id="sheet" aria-label="내 이름으로 새해 카드 만들기">
+  <form class="make" id="makeForm" autocomplete="off" novalidate>
+    <label class="make-label" for="nameInput">내 이름으로 새해 카드 만들기</label>
+    <div class="make-row">
+      <input id="nameInput" name="name" type="text" maxlength="14" placeholder="이름을 적어 주세요 (예: 연순)" enterkeyhint="done">
+      <button class="make-btn" id="makeBtn" type="submit">확인</button>
+    </div>
+    <p class="make-note" id="makeNote">이름을 넣으면 나만의 새해 첫빛 링크가 1초 만에 완성돼요.</p>
+    <div class="result" id="result" hidden>
+      <p class="result-title"><b id="resultName">정연순</b> 님의 카드가 완성됐어요 ✨</p>
+      <p class="result-link" id="resultUrl"></p>
+      <div class="result-btns">
+        <button class="rbtn rbtn-gold" id="copyBtn" type="button">🔗 링크 복사</button>
+        <button class="rbtn" id="shareBtn" type="button" hidden>📤 공유하기</button>
+      </div>
+      <p class="result-guide">복사한 링크를 카톡·단톡방에 붙여 보내 보세요.<br>받는 분이 링크를 열면 방금 적은 이름으로 새해 첫빛을 받아요.</p>
+    </div>
+  </form>
+  <div class="credit">
+    <span class="credit-line">Created by <b>Her 비브르 사비</b></span>
+    <div class="credit-btns">
+      <a class="cbtn cbtn-insta" href="https://www.instagram.com/jeong_yeonsoon0813/" target="_blank" rel="noopener">🎨 인스타그램 @jeong_yeonsoon0813 구경하기</a>
+      <a class="cbtn" href="https://a01043053140-ui.github.io/her-vivre-savie/">🖼️ 통영 그림 갤러리 보기</a>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="cardQuote" hidden>
+  <div class="modal-dim" id="modalDim"></div>
+  <article class="card" id="card">
+    <p class="card-eyebrow">2027 · 정미년 새해 첫빛</p>
+    <div class="card-orn" aria-hidden="true">✦</div>
+    <p class="card-quote" id="cardQuote">2027년 정미년, 당신의 하루에도<br>통영 바다 윤슬 같은<br>평화와 빛이 가득하길 바라요.</p>
+    <p class="card-from">보낸 사람: <b id="cardFrom">Her 비브르 사비</b></p>
+    <button class="card-close" id="cardClose" type="button">카드 닫기</button>
+  </article>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ════════════════════════════════════════════════════════════
+   0. 공통 유틸 · 이름(?from=) 처리
+   ════════════════════════════════════════════════════════════ */
+const $ = (id) => document.getElementById(id);
+const DEFAULT_NAME = 'Her 비브르 사비';
+const STAR_X = 0.5, STAR_Y = 0.32;          // 화면에서 황금 별이 떠 있는 자리(비율)
+const SUN_Z = -136;                          // 해의 z 위치
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp  = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+function cleanName(raw){
+  if (typeof raw !== 'string') return '';
+  return raw.replace(/[\u0000-\u001f<>\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14);
+}
+let fromName = cleanName(new URLSearchParams(location.search).get('from')) || DEFAULT_NAME;
+
+function shareUrlFor(name){
+  const u = new URL(location.href);
+  u.search = '';
+  u.hash = '';
+  u.searchParams.set('from', name);
+  return u.toString();
+}
+function applyName(name, pushUrl){
+  fromName = name || DEFAULT_NAME;
+  $('fromName').textContent = fromName;
+  $('cardFrom').textContent = fromName;
+  document.title = (fromName === DEFAULT_NAME
+      ? '2027 새해 첫빛 🌅 통영 바다 3D 새해 카드'
+      : fromName + ' 님이 보낸 2027 새해 첫빛 🌅') + ' | Her 비브르 사비';
+  if (pushUrl){
+    try { history.replaceState(null, '', shareUrlFor(fromName)); } catch (e) { /* file:// 등 */ }
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   1. 상태
+   ════════════════════════════════════════════════════════════ */
+const S = {
+  t0: performance.now(), last: 0,
+  tapT: -1,           // 황금 별을 누른 순간(초)
+  burstT: -1,         // 빛이 터진 순간(초)
+  boost: 0,           // 이름 확인 시 잔잔한 빛 번짐
+  cardOpen: 0, cardTarget: 0,
+  hintA: 1, hintTarget: 1,
+  toastUntil: 0,
+  tapped: false,
+  openTimer: 0,
+};
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ════════════════════════════════════════════════════════════
+   2. UI 이벤트
+   ════════════════════════════════════════════════════════════ */
+const modalEl = $('modal'), cardEl = $('card'), dimEl = $('modalDim');
+const hintEl = $('starHint'), flashEl = $('flash'), toastEl = $('toast');
+
+function showToast(msg, ms = 2000){
+  toastEl.textContent = msg;
+  toastEl.style.opacity = '1';
+  S.toastUntil = (performance.now() - S.t0) / 1000 + ms / 1000;
+}
+function showCard(){
+  S.cardTarget = 1;
+  S.hintTarget = 0;
+  modalEl.hidden = false;
+  modalEl.setAttribute('aria-hidden', 'false');
+  setTimeout(() => { try { $('cardClose').focus({ preventScroll: true }); } catch (e) {} }, 60);
+}
+function openCard(){
+  if (!S.tapped){
+    // 별이 터지고 해가 떠오르는 걸 잠깐(1.25초) 보여 준 뒤에 덕담 카드를 연다
+    S.tapped = true;
+    S.tapT = (performance.now() - S.t0) / 1000;
+    S.burstT = S.tapT;
+    S.hintTarget = 0;
+    burstOrigin();
+    clearTimeout(S.openTimer);
+    S.openTimer = setTimeout(showCard, 1250);
+  } else {
+    clearTimeout(S.openTimer);
+    showCard();
+  }
+}
+function closeCard(){
+  S.cardTarget = 0;
+  modalEl.setAttribute('aria-hidden', 'true');
+}
+$('starHit').addEventListener('click', openCard);
+$('cardClose').addEventListener('click', closeCard);
+dimEl.addEventListener('click', closeCard);
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modalEl.hidden) closeCard(); });
+// 캔버스의 별 자리를 직접 눌러도 열리도록 (터치 반경 84px)
+$('gl').addEventListener('pointerdown', (e) => {
+  if (!modalEl.hidden) return;
+  const cx = innerWidth * STAR_X, cy = innerHeight * STAR_Y;
+  if (Math.hypot(e.clientX - cx, e.clientY - cy) < 84) openCard();
+});
+
+$('makeForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = $('nameInput');
+  const nm = cleanName(input.value);
+  if (!nm){
+    input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
+    $('makeNote').textContent = '이름을 한 글자라도 적어 주세요 🙂';
+    input.focus();
+    return;
+  }
+  applyName(nm, true);
+  $('result').hidden = false;
+  $('resultName').textContent = nm;
+  $('resultUrl').textContent = shareUrlFor(nm);
+  $('copyBtn').textContent = '🔗 링크 복사';
+  $('makeNote').textContent = '완성됐어요! 링크를 복사해 카톡·단톡방에 붙여 보내 보세요.';
+  S.boost = 1;
+});
+
+async function copyText(text){
+  try {
+    if (navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+$('copyBtn').addEventListener('click', async () => {
+  const url = shareUrlFor(cleanName($('nameInput').value) || fromName);
+  const ok = await copyText(url);
+  if (ok){
+    $('copyBtn').textContent = '✓ 복사됐어요!';
+    showToast('링크가 복사됐어요! 카톡·단톡방에 붙여 보내세요 💛');
+  } else {
+    $('resultUrl').textContent = url;
+    showToast('링크를 길게 눌러 복사해 주세요');
+  }
+});
+if (navigator.share){
+  const sb = $('shareBtn'); sb.hidden = false;
+  sb.addEventListener('click', () => {
+    const nm = cleanName($('nameInput').value) || fromName;
+    navigator.share({ title: nm + ' 님이 보낸 2027 새해 첫빛 🌅', text: '2027 새해 첫빛을 보냈어요 🌅', url: shareUrlFor(nm) }).catch(() => {});
+  });
+}
+applyName(fromName, false);
+if (cleanName($('nameInput').value) === '' && fromName !== DEFAULT_NAME) { /* 방문자가 받은 카드 */ }
+
+/* ════════════════════════════════════════════════════════════
+   3. Three.js — 통영 밤바다 · 2027 해돋이
+   ════════════════════════════════════════════════════════════ */
+let renderer = null, scene, camera, sunMesh, sunText, skyMesh, seaMesh, hillMesh;
+let starSprite, ringMesh, burstPts;
+let glOK = false;
+const U = {
+  uTime:{ value: 0 }, uRise:{ value: 0 }, uPx:{ value: 1 }, uAge:{ value: 99 },
+  uSunPos:{ value: new THREE.Vector3(0, -6, SUN_Z) },
+  uOrigin:{ value: new THREE.Vector3(0, 19, -100) },
+  uBoost:{ value: 0 },
+};
+
+function noise1(x){ return Math.sin(x * 1.7) * 0.5 + Math.sin(x * 2.9 + 1.3) * 0.3 + Math.sin(x * 5.3 + 0.4) * 0.2; }
+
+/* ── 황금 별 텍스처 ── */
+function makeStarTexture(){
+  const SZ = 512, c = document.createElement('canvas'); c.width = c.height = SZ;
+  const g = c.getContext('2d');
+  const cx = SZ / 2, cy = SZ / 2;
+  // 바깥 은은한 광휘
+  let rg = g.createRadialGradient(cx, cy, 0, cx, cy, SZ/2);
+  rg.addColorStop(0, 'rgba(255,214,140,.80)');
+  rg.addColorStop(0.22, 'rgba(255,180,90,.42)');
+  rg.addColorStop(0.5, 'rgba(255,150,60,.14)');
+  rg.addColorStop(1, 'rgba(255,140,50,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, SZ, SZ);
+  // 별 배경 두 겹 (같은 모양, 큰 쪽은 블러)
+  function starPath(R, r){
+    g.beginPath();
+    for (let i = 0; i < 10; i++){
+      const a = -Math.PI/2 + i * Math.PI/5;
+      const rad = (i % 2 === 0) ? R : r;
+      const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.closePath();
+  }
+  g.save(); g.shadowColor = 'rgba(255,190,90,.95)'; g.shadowBlur = 46;
+  g.fillStyle = 'rgba(255,200,110,.9)'; starPath(118, 50); g.fill(); g.fill();
+  g.restore();
+  // 별 몸통: 위는 크림빛, 아래로 갈수록 금빛
+  const lg = g.createLinearGradient(0, cy - 120, 0, cy + 120);
+  lg.addColorStop(0, '#FFFBE9'); lg.addColorStop(0.42, '#FFE29B'); lg.addColorStop(1, '#F0A445');
+  g.save(); g.shadowColor = 'rgba(255,150,60,.9)'; g.shadowBlur = 12;
+  g.fillStyle = lg; starPath(108, 46); g.fill();
+  g.restore();
+  // 가운데 반짝임
+  rg = g.createRadialGradient(cx, cy - 8, 0, cx, cy - 8, 46);
+  rg.addColorStop(0, 'rgba(255,255,250,.95)'); rg.addColorStop(1, 'rgba(255,240,200,0)');
+  g.fillStyle = rg; g.beginPath(); g.arc(cx, cy - 8, 46, 0, 7); g.fill();
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+
+/* ── "2027" 텍스처 (Hahmlet) ── */
+function makeText2027Texture(){
+  const W = 1400, H = 520, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '800 330px Hahmlet, "Noto Serif CJK KR", serif';
+  if ('letterSpacing' in g) g.letterSpacing = '10px';
+  g.shadowColor = 'rgba(255,196,110,.95)';
+  g.shadowBlur = 46; g.fillStyle = 'rgba(255,238,196,.60)'; g.fillText('2027', W/2, 268);
+  g.shadowBlur = 18; g.fillStyle = 'rgba(255,240,206,.80)'; g.fillText('2027', W/2, 268);
+  g.shadowColor = 'rgba(110,20,0,.9)'; g.shadowBlur = 0; g.shadowOffsetY = 8;
+  g.fillStyle = 'rgba(94,22,2,.55)'; g.fillText('2027', W/2, 266);
+  g.shadowOffsetY = 0;
+  const lg = g.createLinearGradient(0, 80, 0, 440);
+  lg.addColorStop(0, '#FFF9E8'); lg.addColorStop(0.5, '#FFE6AE'); lg.addColorStop(1, '#FFC26A');
+  g.fillStyle = lg; g.fillText('2027', W/2, 262);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+
+/* ── 통영 곶·등대·작은 섬 실루엣 ── */
+function makeHeadlandTexture(){
+  const W = 1024, H = 256;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const hillH = (x) => {              // 왼쪽 곶의 높이(px)
+    const u = x / 470;
+    const fall = Math.pow(Math.max(0, 1 - u), 0.55);
+    const prof = 0.32 + 0.13 * Math.sin(x * 0.021 + 0.4) + 0.06 * Math.sin(x * 0.055 + 1.7) + 0.035 * Math.sin(x * 0.11);
+    return (prof * fall) * H * 1.15 + 4;
+  };
+  g.fillStyle = '#04070e';
+  g.beginPath(); g.moveTo(0, H);
+  for (let x = 0; x <= 470; x++) g.lineTo(x, H - hillH(x));
+  g.lineTo(470, H); g.closePath(); g.fill();
+  // 등대 (곶 끝)
+  const lx = 428, ly = H - hillH(428) + 2;
+  g.fillRect(lx - 6, ly - 56, 12, 60);
+  g.fillRect(lx - 10, ly - 62, 20, 8);
+  g.beginPath(); g.moveTo(lx - 8, ly - 62); g.lineTo(lx, ly - 78); g.lineTo(lx + 8, ly - 62); g.closePath(); g.fill();
+  let lg = g.createRadialGradient(lx, ly - 68, 0, lx, ly - 68, 24);
+  lg.addColorStop(0, 'rgba(255,240,200,1)'); lg.addColorStop(0.22, 'rgba(255,206,120,.85)'); lg.addColorStop(1, 'rgba(255,170,70,0)');
+  g.fillStyle = lg; g.beginPath(); g.arc(lx, ly - 68, 24, 0, 7); g.fill();
+  // 곶자락 마을 불빛 몇 점
+  [52, 96, 142, 196, 248, 300, 350].forEach((x, i) => {
+    const y = H - hillH(x) + 1;
+    const r = 6 + (i % 3) * 1.5;
+    const rad = g.createRadialGradient(x, y - 3, 0, x, y - 3, r * 2);
+    rad.addColorStop(0, 'rgba(255,224,160,.95)'); rad.addColorStop(0.3, 'rgba(255,196,120,.55)'); rad.addColorStop(1, 'rgba(255,180,100,0)');
+    g.fillStyle = rad; g.beginPath(); g.arc(x, y - 3, r * 2, 0, 7); g.fill();
+  });
+  // 오른쪽 작은 섬
+  g.fillStyle = '#04070e';
+  g.beginPath(); g.moveTo(806, H);
+  for (let x = 806; x <= 1000; x++){
+    const u = (x - 806) / 194;
+    const hh = (0.085 * Math.sin(Math.PI * u) + 0.022 * Math.sin(u * 15 + 1)) * H * 1.15 + 3;
+    g.lineTo(x, H - hh);
+  }
+  g.lineTo(1000, H); g.closePath(); g.fill();
+  // 작은 어선 한 척 (등불)
+  g.fillRect(700, H - 12, 34, 6);
+  g.fillRect(714, H - 26, 2, 15);
+  const br = g.createRadialGradient(715, H - 28, 0, 715, H - 28, 12);
+  br.addColorStop(0, 'rgba(255,236,190,.95)'); br.addColorStop(1, 'rgba(255,190,110,0)');
+  g.fillStyle = br; g.beginPath(); g.arc(715, H - 28, 12, 0, 7); g.fill();
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+
+/* ── 별이 터질 때의 빛가루 ── */
+function makeBurst(){
+  const N = 280;
+  const pos = new Float32Array(N * 3), dir = new Float32Array(N * 3), spd = new Float32Array(N), ph = new Float32Array(N), sz = new Float32Array(N);
+  for (let i = 0; i < N; i++){
+    const a = Math.random() * Math.PI * 2;
+    const z = (Math.random() - 0.5) * 0.8;
+    const r = Math.sqrt(Math.max(0, 1 - z * z));
+    dir[i*3] = Math.cos(a) * r; dir[i*3+1] = Math.sin(a) * r; dir[i*3+2] = z * 0.5;
+    spd[i] = 0.25 + Math.pow(Math.random(), 1.6) * 1.05;
+    ph[i] = Math.random() * 6.283;
+    sz[i] = 3.0 + Math.pow(Math.random(), 2.2) * 7.5;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('aDir', new THREE.BufferAttribute(dir, 3));
+  geo.setAttribute('aSpeed', new THREE.BufferAttribute(spd, 1));
+  geo.setAttribute('aPhase', new THREE.BufferAttribute(ph, 1));
+  geo.setAttribute('aSize', new THREE.BufferAttribute(sz, 1));
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+    uniforms: { uAge: U.uAge, uOrigin: U.uOrigin, uPx: U.uPx },
+    vertexShader: `
+      attribute vec3 aDir; attribute float aSpeed, aPhase, aSize;
+      uniform float uAge, uPx; uniform vec3 uOrigin;
+      varying float vA; varying float vPh;
+      void main(){
+        float age = max(uAge, 0.0);
+        float e = 1.0 - exp(-age * 2.4);
+        vec3 p = uOrigin + aDir * (aSpeed * 78.0 * e);
+        p.y += 6.0 * age * age * aSpeed * 0.35 - 2.0 * age;
+        gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+        float fade = 1.0 - smoothstep(0.55, 2.5, age);
+        float tw = 0.55 + 0.45 * sin(aPhase * 13.0 + age * 9.0);
+        vA = fade * tw;
+        vPh = aPhase;
+        gl_PointSize = aSize * uPx * (1.0 + 1.8 * e) * (0.35 + 0.65 * fade);
+      }`,
+    fragmentShader: `
+      precision highp float;
+      varying float vA; varying float vPh;
+      void main(){
+        vec2 q = gl_PointCoord - 0.5;
+        float d = length(q) * 2.0;
+        float a = smoothstep(1.0, 0.0, d); a *= a;
+        vec3 col = mix(vec3(1.0, 0.80, 0.42), vec3(1.0, 0.96, 0.84), fract(vPh * 3.7));
+        gl_FragColor = vec4(col, a * vA);
+      }`
+  });
+  const pts = new THREE.Points(geo, mat);
+  pts.frustumCulled = false; pts.visible = false; pts.renderOrder = 60;
+  return pts;
+}
+
+/* ── 퍼지는 빛 고리 ── */
+function makeRing(){
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+    uniforms: { uAge: U.uAge },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      precision highp float; varying vec2 vUv; uniform float uAge;
+      void main(){
+        float r = length(vUv - 0.5) * 2.0;
+        float e = 1.0 - exp(-max(uAge, 0.0) * 2.6);
+        float R = 0.06 + 0.92 * e;
+        float w = 0.035 + 0.06 * (1.0 - e);
+        float ring = smoothstep(w, 0.0, abs(r - R));
+        float fade = 1.0 - smoothstep(0.25, 1.5, uAge);
+        gl_FragColor = vec4(vec3(1.0, 0.82, 0.50) * 1.5, ring * fade * 0.9);
+      }`
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(150, 150), mat);
+  m.visible = false; m.renderOrder = 55; m.frustumCulled = false;
+  return m;
+}
+
+function initGL(){
+  renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, alpha: false, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  renderer.setClearColor(0x04060e, 1);
+  THREE.ColorManagement.enabled = false;
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  U.uPx.value = renderer.getPixelRatio();
+
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.1, 4000);
+  camera.position.set(0, 2.0, 14);
+  camera.lookAt(0, 3.1, -40);
+  scene.add(camera);
+
+  /* 하늘 */
+  const skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, depthTest: false,
+    uniforms: { uRise: U.uRise, uTime: U.uTime },
+    vertexShader: `varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      precision highp float; varying vec3 vDir; uniform float uRise, uTime;
+      void main(){
+        vec3 d = normalize(vDir);
+        float h = d.y;
+        float az = atan(d.x, -d.z);
+        vec3 top = vec3(0.008, 0.014, 0.044);
+        vec3 midc = vec3(0.030, 0.050, 0.115);
+        vec3 hor = vec3(0.088, 0.090, 0.175);
+        vec3 c = mix(hor, midc, smoothstep(-0.02, 0.24, h));
+        c = mix(c, top, smoothstep(0.10, 0.62, h));
+        c = mix(vec3(0.02, 0.02, 0.05), c, smoothstep(-0.05, 0.0, h));
+        float sunw = exp(-pow(az / 0.85, 2.0));
+        float warm = exp(-pow(max(h, 0.0) / 0.13, 1.5)) * sunw;
+        c += vec3(1.0, 0.45, 0.18) * warm * (0.16 + 0.86 * uRise) * 0.78;
+        float band = exp(-pow(max(h, 0.0) / 0.032, 2.0)) * exp(-pow(az / 0.44, 2.0));
+        c += vec3(1.0, 0.66, 0.34) * band * (0.22 + 1.0 * uRise) * 0.9;
+        c += vec3(0.10, 0.08, 0.17) * exp(-pow(max(h, 0.0) / 0.05, 2.0)) * (0.5 + 0.5 * uRise);
+        gl_FragColor = vec4(c, 1.0);
+      }`
+  });
+  skyMesh = new THREE.Mesh(new THREE.SphereGeometry(1200, 40, 24), skyMat);
+  skyMesh.renderOrder = -10; skyMesh.frustumCulled = false;
+  scene.add(skyMesh);
+
+  /* 별빛 */
+  {
+    const N = 1900;
+    const pos = new Float32Array(N * 3), size = new Float32Array(N), ph = new Float32Array(N), tint = new Float32Array(N);
+    for (let i = 0; i < N; i++){
+      const az = Math.random() * Math.PI * 2;
+      const e = 0.02 + Math.pow(Math.random(), 0.85) * (Math.PI / 2 - 0.02);
+      const r = 760;
+      pos[i*3] = Math.sin(az) * Math.cos(e) * r;
+      pos[i*3+1] = Math.sin(e) * r;
+      pos[i*3+2] = -Math.cos(az) * Math.cos(e) * r;
+      size[i] = 1.4 + Math.pow(Math.random(), 3.0) * 5.0;
+      ph[i] = Math.random() * 6.283;
+      tint[i] = Math.random();
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
+    geo.setAttribute('aPhase', new THREE.BufferAttribute(ph, 1));
+    geo.setAttribute('aTint', new THREE.BufferAttribute(tint, 1));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uTime: U.uTime, uRise: U.uRise, uPx: U.uPx },
+      vertexShader: `
+        attribute float aSize, aPhase, aTint;
+        uniform float uTime, uPx, uRise;
+        varying float vA; varying float vTint;
+        void main(){
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * mv;
+          float tw = 0.55 + 0.45 * sin(uTime * (0.6 + aPhase * 0.9) + aPhase * 37.0);
+          float h = normalize(position).y;
+          vA = (0.30 + 0.70 * tw) * (1.0 - 0.6 * uRise) * smoothstep(0.0, 0.10, h);
+          vTint = aTint;
+          gl_PointSize = aSize * uPx * (0.85 + 0.3 * tw);
+        }`,
+      fragmentShader: `
+        precision highp float; varying float vA; varying float vTint;
+        void main(){
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          float a = smoothstep(1.0, 0.0, d); a *= a;
+          vec3 col = mix(vec3(0.78, 0.86, 1.0), vec3(1.0, 0.90, 0.76), vTint);
+          gl_FragColor = vec4(col, a * vA);
+        }`
+    });
+    const stars = new THREE.Points(geo, mat);
+    stars.frustumCulled = false; stars.renderOrder = 2;
+    scene.add(stars);
+  }
+
+  /* 바다 */
+  const seaMat = new THREE.ShaderMaterial({
+    uniforms: { uTime: U.uTime, uRise: U.uRise, uSunPos: U.uSunPos, uBoost: U.uBoost },
+    vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `
+      precision highp float;
+      uniform float uTime, uRise, uBoost; uniform vec3 uSunPos;
+      varying vec3 vW;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
+        return mix(mix(hash(i), hash(i+vec2(1.0,0.0)), u.x), mix(hash(i+vec2(0.0,1.0)), hash(i+vec2(1.0,1.0)), u.x), u.y); }
+      float fbm(vec2 p){ float v = 0.0, a = 0.5; for(int i=0;i<3;i++){ v += a*noise(p); p = p*2.07 + vec2(13.1, 7.3); a *= 0.5; } return v; }
+      void main(){
+        vec3 P = vW;
+        float dist = clamp(1.0 - (P.z + 60.0) / 66.0, 0.0, 1.0);
+        float depth = 8.0 + 66.0 * dist;
+        float t = uTime;
+        float glow = uRise + uBoost * 0.35;
+        float swell = fbm(vec2(P.x * 0.05, P.z * 0.24 + t * 0.12));
+        float g1 = noise(vec2(P.x * 0.62 + t * 0.22, P.z * 1.9 + t * 0.15));
+        float g2 = noise(vec2(P.x * 1.45 - t * 0.30, P.z * 4.1 - t * 0.40));
+        float gsum = g1 * 0.52 + g2 * 0.48 + (swell - 0.5) * 0.35;
+
+        vec3 cDeep = vec3(0.016, 0.036, 0.080);
+        vec3 cMid  = vec3(0.050, 0.094, 0.170);
+        vec3 c = mix(cDeep, cMid, smoothstep(0.0, 0.62, dist));
+        c += vec3(0.25, 0.42, 0.72) * smoothstep(0.55, 0.80, swell) * 0.06 * (0.3 + 0.7 * dist);
+
+        float sunx = P.x - uSunPos.x;
+        float wide = 0.55 * depth;
+        float warm = exp(-pow(sunx / wide, 2.0)) * pow(dist, 2.4);
+        c += vec3(1.0, 0.42, 0.16) * warm * (0.10 + 0.95 * glow) * 0.95;
+
+        float colw = 0.5 + 3.6 * dist;
+        float wob = (noise(vec2(P.z * 0.16, t * 0.35)) - 0.5) * colw * 1.6;
+        float col = exp(-pow((sunx + wob) / colw, 2.0));
+
+        float thr = mix(0.64, 0.56, dist);
+        float glint = smoothstep(thr, thr + 0.20, gsum);
+        float flick = 0.55 + 0.45 * sin(t * 2.6 + g1 * 19.0 + g2 * 7.0);
+        float spark = glint * glint * flick;
+
+        c += vec3(1.0, 0.74, 0.34) * col * (0.20 + 0.95 * glow) * (0.55 + 4.6 * spark);
+        c += vec3(1.0, 0.56, 0.22) * col * (0.08 + 0.42 * glow);
+        c += vec3(0.55, 0.72, 1.0) * (1.0 - col) * spark * 0.30 * (0.35 + 0.65 * dist);
+        c += vec3(1.0, 0.84, 0.58) * col * spark * 1.3 * glow;
+
+        vec3 haze = vec3(0.075, 0.075, 0.14) + vec3(1.0, 0.5, 0.2) * (0.15 + 0.8 * glow) * exp(-pow(sunx / (0.5 * depth), 2.0));
+        c = mix(c, haze, smoothstep(0.82, 1.0, dist));
+        gl_FragColor = vec4(c, 1.0);
+      }`
+  });
+  seaMesh = new THREE.Mesh(new THREE.PlaneGeometry(1400, 720, 1, 1), seaMat);
+  seaMesh.rotation.x = -Math.PI / 2;
+  seaMesh.position.set(0, 0, -270);
+  scene.add(seaMesh);
+
+  /* 해 (빌보드) */
+  const sunMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uRad: { value: 0.19 }, uRise: U.uRise, uTime: U.uTime, uBoost: U.uBoost },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      precision highp float; varying vec2 vUv; uniform float uRad, uRise, uTime, uBoost;
+      void main(){
+        vec2 p = vUv - 0.5;
+        float r = length(p) * 2.0;
+        float disc = 1.0 - smoothstep(uRad - 0.006, uRad + 0.006, r);
+        float rr = clamp(r / uRad, 0.0, 1.0);
+        vec3 c0 = vec3(1.0, 0.64, 0.28);
+        vec3 c1 = vec3(1.0, 0.27, 0.08);
+        vec3 c2 = vec3(1.0, 0.78, 0.44);
+        vec3 dcol = mix(c0, c1, smoothstep(0.0, 0.80, rr));
+        dcol = mix(dcol, c2, smoothstep(0.88, 1.0, rr) * 0.38);
+        dcol *= 1.0 - 0.10 * (vUv.y - 0.5) * 2.0;
+        float beyond = max(r - uRad, 0.0);
+        float h1 = exp(-beyond * 11.0);
+        float h2 = exp(-beyond * 3.6) * 0.55;
+        float h3 = exp(-beyond * 1.4) * 0.26;
+        vec3 hcol = vec3(1.0, 0.50, 0.20) * (h1 + h2) + vec3(1.0, 0.30, 0.14) * h3;
+        float strength = 0.30 + 0.70 * min(uRise + uBoost * 0.3, 1.3);
+        vec3 out3 = dcol * disc * (0.78 + 0.22 * uRise) + hcol * strength * 0.85;
+        float edge = 1.0 - smoothstep(0.80, 1.0, r);
+        out3 *= edge;
+        float a = clamp((disc * 0.98 + (h1 + h2 + h3) * strength * 0.85) * edge, 0.0, 1.0);
+        gl_FragColor = vec4(out3, a);
+      }`
+  });
+  sunMesh = new THREE.Mesh(new THREE.PlaneGeometry(128, 128), sunMat);
+  sunMesh.position.set(0, -6, SUN_Z);
+  sunMesh.renderOrder = 4;
+  scene.add(sunMesh);
+
+  /* 2027 */
+  const tx = makeText2027Texture();
+  const textMat = new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, toneMapped: false });
+  sunText = new THREE.Mesh(new THREE.PlaneGeometry(44, 44 * 520 / 1400), textMat);
+  sunText.position.set(0, -6 + 3.2, SUN_Z + 2.0);
+  sunText.renderOrder = 6;
+  scene.add(sunText);
+
+  /* 곶·등대 실루엣 */
+  const hillMat = new THREE.MeshBasicMaterial({ map: makeHeadlandTexture(), transparent: true, depthWrite: false, toneMapped: false });
+  hillMesh = new THREE.Mesh(new THREE.PlaneGeometry(80, 20), hillMat);
+  hillMesh.position.set(-12, 9.2, -100);
+  hillMesh.renderOrder = 3;
+  scene.add(hillMesh);
+
+  /* 금가루 (바다 위로 천천히 오르는 입자) */
+  {
+    const N = 120;
+    const base = new Float32Array(N * 3), spd = new Float32Array(N), ph = new Float32Array(N), sz = new Float32Array(N);
+    for (let i = 0; i < N; i++){
+      base[i*3] = (Math.random() - 0.5) * 56;
+      base[i*3+1] = Math.random() * 26;
+      base[i*3+2] = -70 + Math.random() * 66;
+      spd[i] = 0.25 + Math.random() * 0.55;
+      ph[i] = Math.random() * 6.283;
+      sz[i] = 2.2 + Math.pow(Math.random(), 2) * 4.6;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(base, 3));
+    geo.setAttribute('aBase', new THREE.BufferAttribute(base, 3));
+    geo.setAttribute('aSpeed', new THREE.BufferAttribute(spd, 1));
+    geo.setAttribute('aPhase', new THREE.BufferAttribute(ph, 1));
+    geo.setAttribute('aSize', new THREE.BufferAttribute(sz, 1));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uTime: U.uTime, uRise: U.uRise, uPx: U.uPx },
+      vertexShader: `
+        attribute vec3 aBase; attribute float aSpeed, aPhase, aSize;
+        uniform float uTime, uRise, uPx;
+        varying float vA;
+        void main(){
+          float t = uTime;
+          float y = mod(aBase.y + t * aSpeed * 1.25, 26.0);
+          float x = aBase.x + sin(t * 0.5 + aPhase * 6.0) * 2.2 + sin(t * 0.13 + aPhase) * 3.0;
+          vec3 p = vec3(x, y, aBase.z);
+          vec4 mv = viewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mv;
+          float tw = 0.5 + 0.5 * sin(t * (0.8 + aPhase * 0.6) + aPhase * 21.0);
+          float d = length(mv.xyz);
+          vA = (0.22 + 0.78 * tw) * smoothstep(0.0, 3.0, y) * (1.0 - smoothstep(20.0, 26.0, y)) * (0.40 + 0.60 * uRise) * clamp(60.0 / d, 0.15, 1.4);
+          gl_PointSize = aSize * uPx * (0.7 + 0.6 * tw) * clamp(60.0 / d, 0.2, 1.6);
+        }`,
+      fragmentShader: `
+        precision highp float; varying float vA;
+        void main(){
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          float a = smoothstep(1.0, 0.0, d); a *= a;
+          gl_FragColor = vec4(1.0, 0.78, 0.42, a * vA);
+        }`
+    });
+    const dust = new THREE.Points(geo, mat);
+    dust.frustumCulled = false; dust.renderOrder = 5;
+    scene.add(dust);
+  }
+
+  /* 황금 별 (카메라 자식 — 화면의 32% 자리에 고정) */
+  const starMat = new THREE.SpriteMaterial({ map: makeStarTexture(), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, opacity: 1 });
+  starSprite = new THREE.Sprite(starMat);
+  starSprite.renderOrder = 50;
+  camera.add(starSprite);
+  placeStarOnScreen();
+
+  /* 터짐 효과들 */
+  ringMesh = makeRing(); camera.add(ringMesh); ringMesh.position.set(0, 19.14, -99.5);
+  burstPts = makeBurst(); scene.add(burstPts);
+
+  glOK = true;
+  window.addEventListener('resize', onResize);
+  onResize();
+  S.last = performance.now();
+  requestAnimationFrame(loop);
+}
+
+function camSpaceForScreen(fracX, fracY, depth){
+  const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * depth;
+  const halfW = halfH * camera.aspect;
+  const ndcX = fracX * 2 - 1, ndcY = 1 - fracY * 2;
+  return new THREE.Vector3(ndcX * halfW, ndcY * halfH, -depth);
+}
+function placeStarOnScreen(){
+  const p = camSpaceForScreen(STAR_X, STAR_Y, 100);
+  if (starSprite) starSprite.position.copy(p);
+  if (ringMesh) ringMesh.position.copy(p).add(new THREE.Vector3(0, 0, 0.5));
+}
+
+function burstOrigin(){
+  if (!glOK) return;
+  const o = new THREE.Vector3();
+  camera.updateMatrixWorld(true);
+  starSprite.getWorldPosition(o);
+  U.uOrigin.value.copy(o);
+  U.uAge.value = 0;
+  burstPts.visible = true;
+  ringMesh.visible = true;
+}
+
+function onResize(){
+  if (!glOK) return;
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
+  renderer.setSize(w, h, false);
+  U.uPx.value = renderer.getPixelRatio();
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  placeStarOnScreen();
+}
+
+/* ════════════════════════════════════════════════════════════
+   4. 애니메이션 루프 (모든 움직임은 이 한 곳에서 — 캡처 때도 같은 길)
+   ════════════════════════════════════════════════════════════ */
+function loop(){
+  const now = performance.now();
+  const t = (now - S.t0) / 1000;
+  const dt = Math.min(0.12, Math.max(0.001, (now - S.last) / 1000));
+  S.last = now;
+  update(t, dt);
+  if (glOK) renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+
+function update(t, dt){
+  /* 해돋이: 누르기 전엔 아주 천천히, 누르면 2.2초에 걸쳐 힘차게 */
+  const base = 0.30 * smooth(0, 14, t);
+  let rise = base;
+  if (S.tapT >= 0){
+    const k = clamp((t - S.tapT) / 2.2, 0, 1);
+    const e = 1 - Math.pow(1 - k, 3);
+    rise = base + (1 - base) * e;
+  }
+  const sunY = lerp(-6.0, 30.0, rise);
+  S.boost *= Math.exp(-dt * 1.4);
+  U.uBeat = 0;
+  U.uTime.value = t;
+  U.uRise.value = rise;
+  U.uBoost.value = S.boost;
+  U.uSunPos.value.set(0, sunY, SUN_Z);
+
+  if (glOK){
+    if (!reduceMotion){
+      camera.position.x = Math.sin(t * 0.11) * 0.9;
+      camera.position.y = 2.0 + Math.sin(t * 0.17 + 1.3) * 0.22;
+      camera.lookAt(0, 3.1, -40);
+    }
+    sunMesh.position.set(0, sunY, SUN_Z);
+    sunMesh.quaternion.copy(camera.quaternion);
+    sunText.position.set(0, sunY + 3.2, SUN_Z + 2.0);
+    sunText.quaternion.copy(camera.quaternion);
+    sunText.material.opacity = smooth(0.30, 0.60, rise);
+
+    /* 별: 살아 있을 땐 콩닥콩닥, 누르면 부풀며 빛나고 작아진다 */
+    let sc = 27 * (1 + 0.065 * Math.sin(t * 2.6));
+    let op = 1;
+    if (S.tapT >= 0){
+      const a = t - S.tapT;
+      if (a < 2.6){
+        const k = clamp(a / 0.30, 0, 1);
+        sc = 27 * (1 + 1.5 * (1 - Math.pow(1 - k, 2)) + 0.45 * smooth(0.30, 2.2, a));
+        op = 1 - smooth(0.14, 1.05, a);
+      } else {
+        sc = 27 * 0.30; op = 0.0;
+      }
+    }
+    starSprite.scale.set(sc, sc, 1);
+    starSprite.material.opacity = op;
+    starSprite.material.rotation = 0.07 * Math.sin(t * 1.3);
+
+    if (S.burstT >= 0){
+      const age = t - S.burstT;
+      U.uAge.value = age;
+      if (age > 2.7){
+        burstPts.visible = false; ringMesh.visible = false;
+      }
+    }
+  }
+
+  /* 화면 플래시 */
+  if (S.burstT >= 0){
+    const age = t - S.burstT;
+    flashEl.style.opacity = age < 1.0 ? (0.72 * Math.exp(-age * 4.6)).toFixed(3) : '0';
+  } else {
+    flashEl.style.opacity = '0';
+  }
+
+  /* 힌트 */
+  S.hintA += (S.hintTarget - S.hintA) * (1 - Math.exp(-dt * 9));
+  hintEl.style.opacity = S.hintA.toFixed(3);
+  hintEl.style.transform = `translateX(-50%) translateY(${((1 - S.hintA) * 8).toFixed(1)}px)`;
+  hintEl.style.visibility = S.hintA < 0.02 ? 'hidden' : 'visible';
+
+  /* 덕담 카드 */
+  S.cardOpen += (S.cardTarget - S.cardOpen) * (1 - Math.exp(-dt * 11));
+  if (S.cardTarget === 0 && S.cardOpen < 0.004){
+    S.cardOpen = 0;
+    if (!modalEl.hidden){ modalEl.hidden = true; cardEl.style.pointerEvents = 'none'; }
+  } else {
+    if (modalEl.hidden) modalEl.hidden = false;
+    cardEl.style.pointerEvents = S.cardTarget ? 'auto' : 'none';
+    const e = 1 - Math.pow(1 - clamp(S.cardOpen, 0, 1), 3);
+    cardEl.style.opacity = e.toFixed(3);
+    cardEl.style.transform = `translateY(${((1 - e) * 26).toFixed(1)}px) scale(${(0.93 + 0.07 * e).toFixed(3)})`;
+    dimEl.style.opacity = e.toFixed(3);
+  }
+
+  /* 토스트 */
+  if (S.toastUntil > 0){
+    toastEl.style.opacity = t < S.toastUntil ? '1' : '0';
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   5. 시작 — 글꼴(2027·문구) 준비 뒤 3D 장면 켜기
+   ════════════════════════════════════════════════════════════ */
+async function boot(){
+  try {
+    await Promise.race([
+      Promise.all([
+        document.fonts.load('800 200px Hahmlet', '2027'),
+        document.fonts.load('700 30px "Gowun Batang"', '새해 첫빛'),
+        document.fonts.load('700 20px "Noto Sans KR"', '확인'),
+      ]),
+      new Promise((r) => setTimeout(r, 2500)),
+    ]);
+  } catch (e) {}
+  try {
+    initGL();
+  } catch (err) {
+    // WebGL을 못 쓰는 기기: CSS 배경만 남기고 UI는 그대로 동작
+    console.warn('WebGL unavailable', err);
+    document.documentElement.classList.add('nogl');
+  }
+}
+boot();
+// 검수·릴스 캡처용 읽기 전용 훅 (화면·동작에는 영향 없음)
+window.__ny = { now: () => (performance.now() - S.t0) / 1000, tapped: () => S.tapped };
+</script>
+</body>
+</html>
