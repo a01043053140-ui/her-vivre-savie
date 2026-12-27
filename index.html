@@ -213,6 +213,22 @@ h2{
 .scroll-cue span{font-size:9px;letter-spacing:.36em;color:rgba(247,242,231,.55)}
 .scroll-cue i{width:1px;height:44px;background:linear-gradient(180deg,var(--gold),transparent)}
 
+/* ── 2027 새해 인사 카드 버튼 (newyear.html, 2026-12-27) ── */
+.btn-ny{position:relative;padding:13px 24px 13px 20px;color:#2B1A06;font-weight:700;letter-spacing:.045em;
+  background:linear-gradient(110deg,#FFF3D4 0%,#FFDF9E 30%,#F4BC6B 52%,#FFE6B3 74%,#E8A64D 100%);
+  background-size:200% 100%;animation:nyGlow 7s ease-in-out infinite;
+  box-shadow:0 0 0 1px rgba(255,240,206,.7) inset,0 16px 32px -18px rgba(240,180,94,.95),0 0 24px -8px rgba(255,205,130,.6)}
+.btn-ny:hover{box-shadow:0 0 0 1px rgba(255,243,216,.9) inset,0 20px 38px -18px rgba(240,180,94,1),0 0 30px -6px rgba(255,205,130,.75)}
+.btn-ny .ny-sun{width:19px;height:19px;flex:0 0 auto}
+@keyframes nyGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){.btn-ny{animation:none}}
+.hero-ny-m{display:none}
+@media(max-width:900px){
+  .hero-art{flex-direction:column;gap:16px}
+  .hero-ny-m{display:inline-flex;margin:0 auto}
+  .hero-cta .btn-ny{display:none}
+}
+
 /* ── 스토리 ─────────────────────────────── */
 .story{display:grid;gap:clamp(32px,5vw,64px)}
 .story-copy p + p{margin-top:15px}
@@ -874,6 +890,7 @@ h2{
     <a href="#books">책과 카드 <i>BOOKS</i></a>
     <a href="#music">노래 <i>MUSIC</i></a>
     <a href="premiere.html">투나잇 통영 <i>TONIGHT TONGYEONG</i></a>
+    <a href="newyear.html">2027 새해 인사 카드 <i>NEW YEAR CARD</i></a>
     <a href="#boutique">부티크 <i>BOUTIQUE</i></a>
     <a href="#journal">저널 <i>JOURNAL</i></a>
     <a href="#guestbook">방명록 <i>GUESTBOOK</i></a>
@@ -894,6 +911,7 @@ h2{
     <div class="hero-cta">
       <a class="btn btn-gold" href="#gallery">온라인 개인전 보기</a>
       <a class="btn btn-ghost-l" href="#boutique">부티크 둘러보기</a>
+      <a class="btn btn-ny" href="newyear.html"><svg class="ny-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 19h18.8"/><path d="M7 19a5 5 0 0 1 10 0"/><path d="M12 5.2v2.4M5.4 10.4l1.7 1.5M18.6 10.4l-1.7 1.5M3.2 15.3h2.2M18.6 15.3h2.2"/></svg>2027 새해 인사 카드 보기</a>
     </div>
     <div class="hero-meta">
       <span>그림 21점</span><i></i><span>그림에세이</span><i></i><span>감성 카드</span><i></i><span>부티크</span>
@@ -917,6 +935,7 @@ h2{
   </div>
   <div class="hero-art">
     <img src="art/christmas-eve-hero-2026.jpg" srcset="art/christmas-eve-hero-2026-720.jpg 720w, art/christmas-eve-hero-2026.jpg 1408w" sizes="(max-width:900px) 430px, 688px" width="1408" height="1760" fetchpriority="high" decoding="async" alt="눈 내리는 항구 마을에서 크리스마스 카드를 들고 미소 짓는 소녀와 트리, 선물을 담은 수채화. メリークリスマス">
+    <a class="btn btn-ny hero-ny-m" href="newyear.html"><svg class="ny-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 19h18.8"/><path d="M7 19a5 5 0 0 1 10 0"/><path d="M12 5.2v2.4M5.4 10.4l1.7 1.5M18.6 10.4l-1.7 1.5M3.2 15.3h2.2M18.6 15.3h2.2"/></svg>2027 새해 인사 카드 보기</a>
   </div>
   <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
 </section>
@@ -2036,6 +2055,7 @@ h2{
       <a href="#books">Books</a>
       <a href="#music">Music</a>
       <a href="premiere.html">투나잇 통영</a>
+      <a href="newyear.html">2027 새해 인사 카드</a>
       <a href="#boutique">Boutique</a>
       <a href="#journal">Journal</a>
       <a href="#guestbook">Guestbook</a>
