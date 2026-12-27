@@ -101,6 +101,8 @@ h2{
 .ib-hero .ib-tx span em{color:var(--gold-l)}
 .ib-hero .ib-go{background:linear-gradient(135deg,#FFE1A6,#F0B45E 52%,#DE9040);color:#241505}
 .insta-banner.ib-mp{margin-top:clamp(28px,4vw,44px)}
+.insta-banner.ib-yt{margin-top:10px}
+.insta-banner.ib-hero.ib-yt{margin-top:10px}
 @media(min-width:901px){
   .insta-banner.ib-hero{margin-top:22px;padding:12px 16px}
   .hero-instafollow .scroll-cue{display:none}
@@ -631,6 +633,14 @@ h2{
 .film-btn:hover{transform:translateY(-2px);box-shadow:0 18px 30px -16px rgba(197,160,89,.95)}
 .film-btn-sub{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border:1px solid rgba(227,203,150,.46);border-radius:999px;color:#F2E4C7;font-size:12.5px;letter-spacing:.04em;line-height:1.4;text-decoration:none;transition:background .3s,border-color .3s}
 .film-btn-sub:hover{background:rgba(197,160,89,.16);border-color:rgba(227,203,150,.8)}
+/* 투나잇 통영 — 포스터를 누르면 특별 페이지로 */
+.film-feature{position:relative;z-index:1;display:block;border-radius:12px;overflow:hidden;background:#080C14;box-shadow:0 0 0 1px rgba(197,160,89,.3);text-decoration:none}
+.film-feature img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.film-feature:hover img,.film-feature:focus-visible img{transform:scale(1.035)}
+.film-feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,0) 52%,rgba(8,12,20,.55));pointer-events:none}
+.film-play{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;display:grid;place-items:center;padding-left:5px;font-size:24px;color:#F6D38A;background:rgba(17,26,43,.74);border:1px solid rgba(227,203,150,.8);box-shadow:0 18px 30px -14px rgba(0,0,0,.8);transition:transform .3s,background .3s,color .3s;pointer-events:none}
+.film-feature:hover .film-play,.film-feature:focus-visible .film-play{transform:translate(-50%,-50%) scale(1.08);background:linear-gradient(135deg,#E2C595,#C5A059);color:#1A1408}
+@media(max-width:560px){.film-play{width:58px;height:58px;font-size:19px}}
 @media(max-width:560px){.teaser .t-book{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:10px 14px 14px;width:100%}.teaser .t-book img{width:100%}.film-btn,.film-btn-sub{width:100%}}
 
 /* ── 오후 3시의 명화 ─────────────────────── */
@@ -863,6 +873,7 @@ h2{
     <a href="#studio">그림 작업실 <i>DRAWING STUDIO</i></a>
     <a href="#books">책과 카드 <i>BOOKS</i></a>
     <a href="#music">노래 <i>MUSIC</i></a>
+    <a href="premiere.html">투나잇 통영 <i>TONIGHT TONGYEONG</i></a>
     <a href="#boutique">부티크 <i>BOUTIQUE</i></a>
     <a href="#journal">저널 <i>JOURNAL</i></a>
     <a href="#guestbook">방명록 <i>GUESTBOOK</i></a>
@@ -894,6 +905,14 @@ h2{
         <span><em>인스타 @jeong_yeonsoon0813</em> 에서 제일 먼저 만나보세요 ✨</span>
       </span>
       <span class="ib-go">인스타그램 팔로우하기 →</span>
+    </a>
+    <a class="insta-banner ib-hero ib-yt" href="https://www.youtube.com/@her_vivresavie" target="_blank" rel="noopener noreferrer" aria-label="유튜브 @her_vivresavie 채널 보기 (새 창)">
+      <span class="ib-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3.6"/><path d="M10.2 9.1v5.8l5.2-2.9z" fill="currentColor" stroke="none"/></svg></span>
+      <span class="ib-tx">
+        <b>유튜브 · 〈AI 시대의 오디세이아〉 · 쇼츠</b>
+        <span><em>유튜브 @her_vivresavie</em> 에서 영상으로 만나 보세요</span>
+      </span>
+      <span class="ib-go">유튜브 채널 보기 →</span>
     </a>
   </div>
   <div class="hero-art">
@@ -1297,6 +1316,14 @@ h2{
       </span>
       <span class="ib-go">인스타그램 팔로우하기 →</span>
     </a>
+    <a class="insta-banner ib-mp ib-yt" href="https://www.youtube.com/@her_vivresavie" target="_blank" rel="noopener noreferrer" aria-label="유튜브 @her_vivresavie 채널 보기 (새 창)">
+      <span class="ib-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3.6"/><path d="M10.2 9.1v5.8l5.2-2.9z" fill="currentColor" stroke="none"/></svg></span>
+      <span class="ib-tx">
+        <b>유튜브 · 〈AI 시대의 오디세이아〉 · 쇼츠</b>
+        <span><em>유튜브 @her_vivresavie</em> 에서 영상으로 만나 보세요</span>
+      </span>
+      <span class="ib-go">유튜브 채널 보기 →</span>
+    </a>
   </div>
 </section>
 
@@ -1545,9 +1572,24 @@ h2{
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow">Special Film</p>
-      <h2>영상으로 만나는 시화집</h2>
-      <p class="lede">2026년 크리스마스 이브를 맞아 수채화로 빚은 크리스마스 카드 영상을 맨 앞에 올립니다. 이어서 그림에세이 『바람이 머무는 자리에서』의 3D 책 넘김 영상과, 병실에서 함께 지낸 사람들의 사진과 시를 모은 〈슬기로운 간병생활 714호〉 시화집 영상이 함께 흐릅니다.</p>
+      <h2>영상으로 만나는 통영, 그리고 시화집</h2>
+      <p class="lede">맨 위에는 통영 마스코트 동백이와 함께한 홍보영상 〈투나잇 통영〉을 두었습니다. 이 영상은 응원 도장·별점·한 줄 감상평을 남길 수 있는 특별 페이지에서 크게 볼 수 있습니다. 이어서 2026년 크리스마스 이브를 맞아 수채화로 빚은 크리스마스 카드 영상, 그림에세이 『바람이 머무는 자리에서』의 3D 책 넘김 영상, 병실에서 함께 지낸 사람들의 사진과 시를 모은 〈슬기로운 간병생활 714호〉 시화집 영상이 함께 흐릅니다.</p>
     </div>
+
+    <article class="film-card reveal" id="tonightFilm">
+      <h3 class="film-title">🎬 투나잇 통영 — 동백이와 함께하는 통영의 밤</h3>
+      <a class="film-feature" href="premiere.html" aria-label="〈투나잇 통영〉 특별 페이지로 가기 — 동백이와 함께하는 통영의 밤">
+        <img src="premiere/poster_a.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="노을 지는 통영 바다 앞에 선 마스코트 동백이 — 오늘 밤, 통영에서 하루 묵어가세요">
+        <span class="film-play" aria-hidden="true">▶</span>
+      </a>
+      <div class="film-meta">
+        <span>통영 홍보영상</span><span>62초</span><span>1박 2일 체류형</span><span>동백이 출연</span>
+      </div>
+      <p class="film-note">통영 마스코트 동백이와 함께하는 하루를 담은 “1박 2일 체류형” 여행 홍보영상입니다. 노을 지는 통영 바다 앞에서 시작해 따뜻한 굴국밥 한 술, 불꽃 별빛투어의 야경까지 — 62초 동안 동백이와 함께 통영의 밤을 걸어 보세요. 아래 버튼을 누르면 영상이 흐르는 특별 페이지가 열리고, 응원 도장·별점·공감 포인트와 한 줄 감상평도 남길 수 있습니다.</p>
+      <div class="film-actions">
+        <a class="film-btn" href="premiere.html">🎬 투나잇 통영 보러 가기 →</a>
+      </div>
+    </article>
 
     <article class="film-card reveal" id="xmasCard2026">
       <h3 class="film-title">2026 크리스마스 이브 카드 <small>Merry Christmas · 수채화 카드 영상</small></h3>
@@ -1993,6 +2035,7 @@ h2{
       <a href="#studio">Studio</a>
       <a href="#books">Books</a>
       <a href="#music">Music</a>
+      <a href="premiere.html">투나잇 통영</a>
       <a href="#boutique">Boutique</a>
       <a href="#journal">Journal</a>
       <a href="#guestbook">Guestbook</a>
