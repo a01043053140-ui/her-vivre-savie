@@ -574,6 +574,11 @@ h2{
 .gb-item-name{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--navy);line-height:1.4}
 .gb-item-date{font-size:10.5px;letter-spacing:.14em;color:var(--gold-d);margin-left:auto}
 .gb-item-msg{margin-top:7px;font-size:13.5px;line-height:1.85;color:#4A443B;white-space:pre-wrap;overflow-wrap:anywhere}
+.gb-reply{margin-top:12px;padding:11px 14px 12px 15px;background:linear-gradient(90deg,rgba(197,160,89,.10),rgba(197,160,89,.02) 78%);border-top:1px solid var(--line-gold);border-left:2px solid var(--gold);border-radius:0 4px 4px 0}
+.gb-reply-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gb-reply-badge{display:inline-block;font-family:var(--serif);font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--gold-d);background:rgba(197,160,89,.14);border:1px solid var(--line-gold);border-radius:999px;padding:2px 10px 1px;line-height:1.6}
+.gb-reply-date{font-size:10.5px;letter-spacing:.14em;color:var(--gold-d);margin-left:auto}
+.gb-reply-msg{margin-top:7px;font-size:13.5px;line-height:1.85;color:#3F3A32;white-space:pre-wrap;overflow-wrap:anywhere}
 .gb-empty,.gb-load{border:1px dashed var(--line-gold);border-radius:4px;padding:26px 20px;text-align:center;font-size:13px;color:var(--muted);background:rgba(255,253,249,.6);line-height:1.7}
 .gb-empty{min-height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:34px 24px;font-size:13.5px;line-height:1.85}
 .gb-empty::before{content:"\201C";font-family:var(--serif);font-size:52px;line-height:.6;color:rgba(197,160,89,.45)}
@@ -3631,6 +3636,9 @@ h2{
       try { return JSON.parse(t); } catch(e) { return { ok: false, error: "bad response" }; }
     });
   }
+  var OWNER_REPLIES = {
+    "g1798518852403": { t: "2026-12-29", msg: "ㅎㅎ 니가 그렇게 말해주니 기분이 좋네^^ 너도 사업 번창하고 늘 건강해!" }
+  };
   function itemNode(e){
     var box = document.createElement("div"); box.className = "gb-item";
     var top = document.createElement("div"); top.className = "gb-item-top";
@@ -3639,6 +3647,18 @@ h2{
     top.appendChild(nm); top.appendChild(dt);
     var msg = document.createElement("p"); msg.className = "gb-item-msg"; msg.textContent = e.msg || "";
     box.appendChild(top); box.appendChild(msg);
+    var reply = (e && e.id && OWNER_REPLIES[e.id]) || (e && e.reply);
+    if(typeof reply === "string") reply = { msg: reply };
+    if(reply && reply.msg){
+      var rb = document.createElement("div"); rb.className = "gb-reply";
+      var rt = document.createElement("div"); rt.className = "gb-reply-top";
+      var rn = document.createElement("span"); rn.className = "gb-reply-badge"; rn.textContent = reply.name || "Her 비브르 사비";
+      rt.appendChild(rn);
+      if(reply.t){ var rd = document.createElement("span"); rd.className = "gb-reply-date"; rd.textContent = when(reply.t); rt.appendChild(rd); }
+      var rm = document.createElement("p"); rm.className = "gb-reply-msg"; rm.textContent = reply.msg || "";
+      rb.appendChild(rt); rb.appendChild(rm);
+      box.appendChild(rb);
+    }
     return box;
   }
   function draw(){
