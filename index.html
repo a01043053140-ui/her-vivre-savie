@@ -854,6 +854,26 @@ h2{
   .reveal{opacity:1;transform:none}
 }
 @media(min-width:1024px){.ftr{padding-bottom:clamp(40px,5vw,64px)} .sec{scroll-margin-top:80px}}
+
+/* ── COLORING TONGYEONG · QR 컬러 갤러리 배너 (coloring-reference.html, 2027-01-02) ── */
+.color-banner{display:flex;align-items:center;gap:14px;margin-top:26px;max-width:540px;padding:12px 18px 12px 14px;border-radius:16px;text-decoration:none;text-align:left;text-shadow:none;
+  border:1px solid rgba(212,176,108,.72);background:linear-gradient(120deg,rgba(212,176,108,.24),rgba(12,28,47,.66) 46%,rgba(8,19,32,.7));
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);box-shadow:0 26px 50px -32px rgba(0,0,0,.9);
+  transition:transform .35s cubic-bezier(.2,.7,.3,1),border-color .3s,background .3s,box-shadow .3s}
+.color-banner:hover{transform:translateY(-2px);border-color:#F3DFB6;box-shadow:0 26px 52px -28px rgba(212,176,108,.65)}
+.color-banner .cb-ic{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;
+  background:radial-gradient(circle at 32% 28%,#FFF3D9,#E3CB96 46%,#C29A52);box-shadow:0 10px 22px -12px rgba(212,176,108,.95),0 0 0 1px rgba(255,246,225,.55) inset}
+.color-banner .cb-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.color-banner .cb-tx b{font-family:var(--serif);font-weight:600;font-size:15.5px;line-height:1.45;letter-spacing:.05em;color:#F3DFB6}
+.color-banner .cb-tx span{font-size:12px;line-height:1.6;color:rgba(250,246,236,.82);letter-spacing:.02em}
+@media(max-width:900px){.color-banner{display:none}}
+.hero-color-m{display:none}
+@media(max-width:900px){
+  .hero-color-m{display:inline-flex;margin:0 auto;min-height:44px;padding:11px 20px;font-size:11.5px;letter-spacing:.08em;color:#F3DFB6;
+    border:1px solid rgba(212,176,108,.72);background:linear-gradient(120deg,rgba(212,176,108,.26),rgba(12,28,47,.68));box-shadow:0 18px 34px -20px rgba(0,0,0,.9);white-space:nowrap}
+  .hero-color-m:hover{border-color:#F3DFB6;background:linear-gradient(120deg,rgba(212,176,108,.36),rgba(12,28,47,.76))}
+}
+@media(max-width:560px){.color-banner{padding:12px 14px 12px 12px;gap:12px}.color-banner .cb-tx b{font-size:14px}}
 </style>
 </head>
 <body>
@@ -896,6 +916,7 @@ h2{
     <a href="#music">노래 <i>MUSIC</i></a>
     <a href="premiere.html">투나잇 통영 <i>TONIGHT TONGYEONG</i></a>
     <a href="newyear.html">2027 새해 인사 카드 <i>NEW YEAR CARD</i></a>
+    <a href="coloring-reference.html">컬러링 통영 <i>COLORING TONGYEONG · QR GALLERY</i></a>
     <a href="#boutique">부티크 <i>BOUTIQUE</i></a>
     <a href="#journal">저널 <i>JOURNAL</i></a>
     <a href="#guestbook">방명록 <i>GUESTBOOK</i></a>
@@ -918,6 +939,13 @@ h2{
       <a class="btn btn-ghost-l" href="#boutique">부티크 둘러보기</a>
       <a class="btn btn-ny" href="newyear.html"><svg class="ny-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 19h18.8"/><path d="M7 19a5 5 0 0 1 10 0"/><path d="M12 5.2v2.4M5.4 10.4l1.7 1.5M18.6 10.4l-1.7 1.5M3.2 15.3h2.2M18.6 15.3h2.2"/></svg>2027 새해 인사 카드 보기</a>
     </div>
+    <a class="color-banner" href="coloring-reference.html" aria-label="COLORING TONGYEONG — QR 컬러 레퍼런스 갤러리 보기">
+      <span class="cb-ic" aria-hidden="true">🎨</span>
+      <span class="cb-tx">
+        <b>COLORING TONGYEONG · QR Color Gallery →</b>
+        <span>컬러링북 속 QR을 찍으셨나요? 원본 컬러 견본과 30점 선화가 이 안에 있어요</span>
+      </span>
+    </a>
     <div class="hero-meta">
       <span>그림 21점</span><i></i><span>그림에세이</span><i></i><span>감성 카드</span><i></i><span>부티크</span>
     </div>
@@ -941,6 +969,7 @@ h2{
   <div class="hero-art">
     <img src="art/christmas-eve-hero-2026.jpg" srcset="art/christmas-eve-hero-2026-720.jpg 720w, art/christmas-eve-hero-2026.jpg 1408w" sizes="(max-width:900px) 430px, 688px" width="1408" height="1760" fetchpriority="high" decoding="async" alt="눈 내리는 항구 마을에서 크리스마스 카드를 들고 미소 짓는 소녀와 트리, 선물을 담은 수채화. メリークリスマス">
     <a class="btn btn-ny hero-ny-m" href="newyear.html"><svg class="ny-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 19h18.8"/><path d="M7 19a5 5 0 0 1 10 0"/><path d="M12 5.2v2.4M5.4 10.4l1.7 1.5M18.6 10.4l-1.7 1.5M3.2 15.3h2.2M18.6 15.3h2.2"/></svg>2027 새해 인사 카드 보기</a>
+    <a class="btn hero-color-m" href="coloring-reference.html" aria-label="COLORING TONGYEONG — QR 컬러 레퍼런스 갤러리 보기">🎨 COLORING TONGYEONG · QR Color Gallery →</a>
   </div>
   <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
 </section>
